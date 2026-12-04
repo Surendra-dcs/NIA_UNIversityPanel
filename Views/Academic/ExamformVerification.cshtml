@@ -399,7 +399,7 @@
         table = $('#studentformtbl').DataTable({
 
             ajax: {
-                url: ApiBaseUrl + `StudentEnrollment/GetStudentformList?sessionId=${sessionId}&courseId=${courseId}&semester=${semester}`,
+                url: ApiBaseUrl + `StudentEnrollment/GetStudentformList?sessionId=${sessionId}&courseId=${courseId}&semester=${semester}&batch=`,
                 type: 'Post',
                 dataSrc: function (json) {
                     allData = json;
@@ -434,7 +434,6 @@
                             </div>`;
                     }
                 },
-
                 {
                     data: null,
                     render: function (data, type, row, meta) {
@@ -482,7 +481,6 @@
                 }
 
             ],
-
             pageLength: 10,
             responsive: true,
             searching: true,
@@ -617,8 +615,6 @@
                  style="overflow-y:auto;
                         height:500px;
                         padding-right:10px;">
-
-
                 <!-- PERSONAL DETAILS -->
                 <div class="card" style="margin-bottom:20px;">
 
@@ -647,8 +643,6 @@
                     <p><b>Email :</b> ${student.email || '-'}</p>
 
                 </div>
-
-
                 <!-- ACADEMIC DETAILS -->
                 <div class="card" style="margin-bottom:20px;">
 
@@ -689,7 +683,6 @@
                                         object-fit:cover;
                                         border:1px solid #ddd;
                                         border-radius:8px;">
-
                         </div>
 
                         <div>
@@ -714,8 +707,6 @@
                     </div>
 
                 </div>
-
-
                 <!-- SUBJECT DETAILS FULL WIDTH -->
                 <div class="card"
                      style="margin-top:20px;
@@ -746,7 +737,6 @@
             </div>
         </div>
         `;
-
     $('#studentDetails').html(html);
         openStudentModal();
     }

@@ -230,7 +230,17 @@ namespace NIAUNIVERSITYPANEL.Controllers
             ViewBag.examId=ExamId;
             return View();
         }
-        
+
+        public IActionResult MDMSPartII()
+        {
+            return View();
+        }
+
+        public IActionResult StudentResultMDMSPartII()
+        {
+            return View();
+        }
+
 
     }
 }

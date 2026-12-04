@@ -260,14 +260,10 @@
         </div>
 
     </div>
-
-
     <div class="card shadow-lg border-0 mt-4">
         <div class="card-header bg-success text-white">
             <h5 class="mb-0">Practical / Viva Attendance Sheet</h5>
         </div>      
-
-
         <div class="card-body table-responsive">
             <table class="table table-bordered table-hover align-middle" id="studentTable">
                 <thead class="table-dark">
@@ -309,7 +305,7 @@
                   $('#programId').html(opt);
               });
             }
-    document.getElementById("programId").addEventListener("change", function () {
+         document.getElementById("programId").addEventListener("change", function () {
            let programId = this.value;
            $("#courseId").val('');
            $("#semester").val('');
