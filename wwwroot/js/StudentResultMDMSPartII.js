@@ -1,14 +1,27 @@
-﻿
-$(document).ready(function () {
+﻿$(document).ready(function () {
 
     console.log("Student Result MD/MS Part-II Loaded");
 
     // =====================================================
-    // CONSTANT DATA - SAME AS TR
+    // API BASE URL - LOCAL + LIVE
     // =====================================================
 
+    const API_BASE_URL = (
+        window.ApiBaseUrl ||
+        "https://nia.universityapi.dcstechnosis.com/"
+    ).replace(/\/+$/, "");
+
     const API_URL =
-        "https://localhost:7202/api/Result/GetTabulationRegisterResultReportMDMSPartII";
+        (API_BASE_URL.endsWith("/api")
+            ? API_BASE_URL
+            : API_BASE_URL + "/api") +
+        "/Result/GetTabulationRegisterResultReportMDMSPartII";
+
+    console.log("Student Result API URL:", API_URL);
+
+    // =====================================================
+    // CONSTANT DATA - SAME AS TR
+    // =====================================================
 
     const examName =
         "MD/MS Ayurveda Part IInd (Batch-2023) Mains Examination- 2026";
@@ -157,6 +170,7 @@ $(document).ready(function () {
 
             url: API_URL,
             type: "GET",
+
             data: {
                 examName: selectedExam,
                 courseName: selectedCourse,
@@ -187,7 +201,10 @@ $(document).ready(function () {
                     return;
                 }
 
-                // One row per student
+                // =====================================================
+                // ONE ROW PER STUDENT
+                // =====================================================
+
                 const students = [];
                 const seenStudents = new Set();
 
@@ -245,7 +262,7 @@ $(document).ready(function () {
 
                     html += `
                         <tr>
-                            <td>${index + 1}</td>
+                            <td>${escapeStudentResultText(index + 1)}</td>
 
                             <td>
                                 <a href="javascript:void(0)"
@@ -271,7 +288,7 @@ $(document).ready(function () {
 
             error: function (xhr, status, error) {
 
-                console.error("Student Result API Error:", xhr.responseText);
+                console.error("Student Result API Error:", xhr.status, xhr.responseText);
                 console.error("Status:", status);
                 console.error("Error:", error);
 
