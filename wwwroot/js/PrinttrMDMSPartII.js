@@ -1,10 +1,23 @@
-﻿
-$(document).ready(function () {
+﻿$(document).ready(function () {
 
     console.log("MD/MS Part-II TR Loaded");
 
+    // =====================================================
+    // API BASE URL - LOCAL + LIVE
+    // =====================================================
+
+    const API_BASE_URL = (
+        window.ApiBaseUrl ||
+        "https://nia.universityapi.dcstechnosis.com/"
+    ).replace(/\/+$/, "");
+
     const API_URL =
-        "https://localhost:7202/api/Result/GetTabulationRegisterResultReportMDMSPartII";
+        (API_BASE_URL.endsWith("/api")
+            ? API_BASE_URL
+            : API_BASE_URL + "/api") +
+        "/Result/GetTabulationRegisterResultReportMDMSPartII";
+
+    console.log("TR API URL:", API_URL);
 
     const examName =
         "MD/MS Ayurveda Part IInd (Batch-2023) Mains Examination- 2026";
@@ -235,7 +248,7 @@ $(document).ready(function () {
                 let studentIndex = 0;
 
                 // =====================================================
-                // RENDER STUDENTS - EXACT 18 COLUMN OLD TR FORMAT
+                // RENDER STUDENTS - 18 COLUMN OLD TR FORMAT
                 // =====================================================
 
                 studentGroups.forEach(function (rows) {
@@ -325,8 +338,6 @@ $(document).ready(function () {
 
                         // =====================================================
                         // COLUMN 6 TO 10 - MARKS SCHEME
-                        // MD PAPERS: THEORY 100/50
-                        // PR: PRACTICAL 100/50
                         // =====================================================
 
                         const subjectCode =
@@ -378,7 +389,7 @@ $(document).ready(function () {
                         }
 
                         // =====================================================
-                        // COLUMN 4 TO 16 = 13 CELLS
+                        // COLUMN 4 TO 16
                         // =====================================================
 
                         html += `
@@ -500,7 +511,7 @@ $(document).ready(function () {
 
             error: function (xhr) {
 
-                console.error("TR API Error:", xhr.responseText);
+                console.error("TR API Error:", xhr.status, xhr.responseText);
 
                 $("#trResultBody").html(
                     '<tr><td colspan="18">Unable to load TR data. Please check API.</td></tr>'
