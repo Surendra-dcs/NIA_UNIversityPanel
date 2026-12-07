@@ -22,12 +22,11 @@
         var ExamId           = @Json.Serialize(examId);
     </script>
 
-
     <style>
         /* =====================================================================
-                           SELF-HOSTED FONTS  (wwwroot/fonts/marksheet/)
-                           File na mile to browser apne aap Google Fonts / system font use karega.
-                           ===================================================================== */
+                                   SELF-HOSTED FONTS  (wwwroot/fonts/marksheet/)
+                                   File na mile to browser apne aap Google Fonts / system font use karega.
+                                   ===================================================================== */
         @@font-face {
             font-family: "NIA Sans Devanagari";
             font-weight: 400;
@@ -69,16 +68,12 @@
         }
 
         /* =====================================================================
-                           FONT SYSTEM  (photo wali marksheet jaisa)
-                           Hindi            : Devanagari sans (Mangal / Nirmala jaisa)
-                           English serif    : Times  (statement, naam, result, notes, footer)
-                           English sans     : Calibri (header sub-lines, course, table)
-                           ===================================================================== */
+                                   FONT SYSTEM
+                                   ===================================================================== */
         :root {
             --hi: "NIA Sans Devanagari", "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif;
             --serif: "NIA Tinos", "Tinos", "Times New Roman", Times, serif;
             --sans: Calibri, Carlito, Arial, Helvetica, sans-serif;
-            /* mixed line: English Times me, Hindi Devanagari font me */
             --serif-mix: "NIA Tinos", "Tinos", "Times New Roman", Times, "NIA Sans Devanagari", "Noto Sans Devanagari", "Nirmala UI", "Mangal", serif;
             --sans-mix: Calibri, Carlito, Arial, "NIA Sans Devanagari", "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif;
         }
@@ -115,7 +110,6 @@
             font-family: var(--sans);
         }
 
-        /* ---------- toolbar (screen only) ---------- */
         .toolbar {
             position: sticky;
             top: 0;
@@ -144,7 +138,6 @@
                     background: #162b4f;
                 }
 
-        /* ---------- A4 page ---------- */
         .sheet-wrap {
             padding: 18px 0 40px;
             display: flex;
@@ -160,7 +153,6 @@
             position: relative;
         }
 
-        /* ---------- bottom serial (frame ke neeche, right side) ---------- */
         .serial-bottom {
             position: absolute;
             right: 8mm;
@@ -171,14 +163,12 @@
             font-family: Arial, Helvetica, sans-serif;
         }
 
-        /* ---------- grace subject: poori row yellow ---------- */
         table.marks tr.grace-row > td {
             background: yellow !important;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
         }
 
-        /* ---------- PRINT POPUP (Serial / Folio / Bottom Serial) ---------- */
         .print-modal {
             display: none;
             position: fixed;
@@ -299,14 +289,6 @@
                 background: #162b4f;
             }
 
-        /* =====================================================================
-                           OUTER FRAME : bahar 3px + andar 1px
-                           Frame hamesha A4 ke andar ki poori height leta hai (272mm =
-                           297 - 12 top - 12 bottom padding - 1mm safety).
-                           Subjects kam hon to bachi jagah TABLE ki rows me + footer se pehle
-                           baant di jaati hai -> page par khali jagah nahi dikhti.
-                           Subjects zyada hon to purana fitForPrint() JS page ko fit kar deta hai.
-                           ===================================================================== */
         .frame {
             border: 1px solid #000;
             outline: 3px solid #000;
@@ -317,7 +299,6 @@
             flex-direction: column;
         }
 
-        /* ---------- serial / folio ---------- */
         .meta-top {
             display: flex;
             justify-content: space-between;
@@ -335,9 +316,6 @@
                 padding-left: 2px;
             }
 
-        /* =====================================================================
-                           TOP : header  (Hindi | Logo | English)
-                           ===================================================================== */
         .hdr {
             display: grid;
             grid-template-columns: 1fr 22mm 1.13fr;
@@ -351,7 +329,6 @@
             white-space: nowrap;
         }
 
-            /* line 1 : institute name (photo jaisa grey) */
             .hdr-left .hi-main, .hdr-right .en-main {
                 height: 34px;
                 line-height: 34px;
@@ -371,7 +348,6 @@
                 letter-spacing: 0;
             }
 
-            /* line 2 : deemed university */
             .hdr-left .hi-sub, .hdr-right .en-sub {
                 height: 23px;
                 line-height: 22px;
@@ -390,7 +366,6 @@
                 font-weight: 600;
             }
 
-            /* line 3 : ministry (halka grey) */
             .hdr-left .hi-small, .hdr-right .en-small {
                 height: 20px;
                 line-height: 20px;
@@ -409,7 +384,6 @@
                 font-weight: 700;
             }
 
-            /* line 4 : address */
             .hdr-left .hi-addr, .hdr-right .en-addr {
                 height: 21px;
                 line-height: 21px;
@@ -454,12 +428,9 @@
             margin: 0 auto;
         }
 
-        /* =====================================================================
-                           MIDDLE : statement title (English 1 line + Hindi 1 line) + course
-                           ===================================================================== */
         .stmt {
             text-align: center;
-            margin: 2.5mm -4.5mm 0; /* thodi extra chaudai -> title hamesha ek line */
+            margin: 2.5mm -4.5mm 0;
             white-space: nowrap;
             margin-top: 3mm;
         }
@@ -539,9 +510,6 @@
                 font-size: 15px;
             }
 
-        /* =====================================================================
-                           BOTTOM : student info
-                           ===================================================================== */
         .stu {
             display: grid;
             grid-template-columns: 1fr auto;
@@ -551,7 +519,6 @@
             font-size: 13.5px;
         }
 
-            /* har row 19px; lamba naam ho to neat tareeke se agli line me wrap */
             .stu .left > div, .stu .right > div {
                 min-height: 19px;
                 line-height: 17.5px;
@@ -598,13 +565,7 @@
                 font-weight: 700;
             }
 
-        /* =====================================================================
-                           MARKS TABLE
-                           flex-grow: page par bachi hui jagah subject rows me chali jaati hai,
-                           isliye subjects kam hon to rows thodi oonchi ho jaati hain.
-                           ===================================================================== */
         table.marks {
-            /* frame ke left/right border se chipki (ek hi line dikhti hai) */
             width: calc(100% + 10mm + 2px);
             margin: 2mm calc(-5mm - 1px) 0;
             flex: 3 0 auto;
@@ -693,7 +654,7 @@
             }
 
             table.marks tbody tr > td {
-                height: 7.2mm; /* minimum; jagah bache to apne aap badhti hai */
+                height: 7.2mm;
             }
 
             table.marks tr.gt td {
@@ -730,7 +691,6 @@
                     font-size: 12.5px;
                 }
 
-        /* ---------- note heading + result ---------- */
         .result-row {
             display: flex;
             justify-content: space-between;
@@ -754,7 +714,6 @@
                     font-size: 18px;
                 }
 
-        /* ---------- notes ---------- */
         .notes {
             margin-top: 1mm;
             font-family: var(--hi);
@@ -764,7 +723,7 @@
 
             .notes .item {
                 display: grid;
-                grid-template-columns: 6mm 1fr; /* number | text */
+                grid-template-columns: 6mm 1fr;
                 align-items: start;
                 margin-bottom: 1px;
             }
@@ -792,7 +751,7 @@
             .notes .txt .legend.hi,
             .notes .txt .legend.en {
                 display: grid;
-                grid-template-columns: 27mm 22mm 22mm auto; /* D | G | F | AB */
+                grid-template-columns: 27mm 22mm 22mm auto;
             }
 
             .notes .txt .legend.hi {
@@ -805,9 +764,8 @@
                 font-weight: 700;
             }
 
-        /* ---------- footer ---------- */
         .spacer {
-            flex: 1 0 3mm; /* bachi jagah ka chhota hissa footer se pehle */
+            flex: 1 0 3mm;
         }
 
         .foot {
@@ -881,11 +839,7 @@
                     color: #222;
                 }
 
-        /* =====================================================================
-                           PRINT : exact A4 (210 x 297mm), ek hi page, koi khali jagah nahi
-                           ===================================================================== */
         @@media print {
-            /* 297mm se 1mm kam: printer/rounding ki wajah se khali 2nd page nahi banega */
             html, body {
                 background: #fff;
                 width: 210mm;
@@ -915,7 +869,7 @@
             }
 
             .frame {
-                height: 272mm; /* 296 - 12 - 12 (page padding) */
+                height: 272mm;
                 min-height: 0;
                 transform-origin: top left;
             }
@@ -935,13 +889,11 @@
         <div class="page">
             <div class="frame">
 
-                <!-- Serial / Folio -->
                 <div class="meta-top">
                     <div>क्रम संख्या /Serial No.: <span id="serialNo"></span></div>
                     <div class="folio">फोलियो संख्या /Folio No.: <span id="folioNo"></span></div>
                 </div>
 
-                <!-- Header -->
                 <div class="hdr">
                     <div class="hdr-left">
                         <div class="hi-main">राष्ट्रीय आयुर्वेद संस्थान</div>
@@ -962,13 +914,11 @@
                     </div>
                 </div>
 
-                <!-- Statement title -->
                 <div class="stmt">
                     <div class="en" id="stmtEn"></div>
                     <div class="hi" id="stmtHi"></div>
                 </div>
 
-                <!-- Course block -->
                 <div class="course">
                     <div>
                         <div class="hi-course" id="courseHi"></div>
@@ -982,7 +932,6 @@
                     </div>
                 </div>
 
-                <!-- Student info -->
                 <div class="stu">
                     <div class="left">
                         <div><b>नाम/Name:</b> <span class="val" id="nameBoth"></span></div>
@@ -996,7 +945,6 @@
                     </div>
                 </div>
 
-                <!-- Marks table -->
                 <table class="marks">
                     <colgroup>
                         <col style="width:33%">
@@ -1046,7 +994,6 @@
                     </tfoot>
                 </table>
 
-                <!-- Note + result -->
                 <div class="result-row">
                     <div>टिप्पणी:<br><span class="en-serif">Note:</span></div>
                     <div class="res">परिणाम / <span class="en-serif">RESULT:</span> <span id="resultText"></span></div>
@@ -1099,7 +1046,6 @@
 
                 <div class="spacer"></div>
 
-                <!-- Footer -->
                 <div class="foot">
                     <div class="left">
                         <div class="place">
@@ -1119,13 +1065,11 @@
 
             </div>
 
-            <!-- Bottom Serial (frame ke neeche) -->
             <div class="serial-bottom" id="serialbottom"></div>
         </div>
     </div>
 
-    <!-- =================== PRINT POPUP =================== -->
-    <div id="printModal" class="print-modal">
+    @* <div id="printModal" class="print-modal">
         <div class="print-modal-content">
 
             <div class="print-modal-header">
@@ -1156,8 +1100,7 @@
             </div>
 
         </div>
-    </div>
-
+    </div> *@
 
     <script>
         // =====================================================
@@ -1198,6 +1141,12 @@
             resultDate: ['Declaredate', 'ResultDate'],
             result: ['Result'],
             grandTotal: ['GrandTotal'],
+
+            // Actual theory subject names from tbl_TR_MDMSPartII_Excel
+            paper1SubjectName: ['Paper1SubjectName'],
+            paper2SubjectName: ['Paper2SubjectName'],
+            paper3SubjectName: ['Paper3SubjectName'],
+            paper4SubjectName: ['Paper4SubjectName'],
 
             paper1Marks: ['Paper1Marks'],
             paper1Distinction: ['Paper1Distinction'],
@@ -1540,7 +1489,6 @@
 
                 console.log('MD/MS Part-II Marksheet API Response:', result);
 
-                // API array ya single object dono handle honge
                 let rows = [];
 
                 if (Array.isArray(result)) {
@@ -1649,24 +1597,25 @@
             const PAPER_MAX = 100;
             const PAPER_MIN = 50;
 
+            // Actual subject names are fetched dynamically from API.
             const papers = [
                 {
-                    name: 'MD-1',
+                    name: pick(st, F.paper1SubjectName) || 'Paper-I',
                     marks: pick(st, F.paper1Marks),
                     distinction: pick(st, F.paper1Distinction)
                 },
                 {
-                    name: 'MD-2',
+                    name: pick(st, F.paper2SubjectName) || 'Paper-II',
                     marks: pick(st, F.paper2Marks),
                     distinction: pick(st, F.paper2Distinction)
                 },
                 {
-                    name: 'MD-3',
+                    name: pick(st, F.paper3SubjectName) || 'Paper-III',
                     marks: pick(st, F.paper3Marks),
                     distinction: pick(st, F.paper3Distinction)
                 },
                 {
-                    name: 'MD-4',
+                    name: pick(st, F.paper4SubjectName) || 'Paper-IV',
                     marks: pick(st, F.paper4Marks),
                     distinction: pick(st, F.paper4Distinction)
                 }
@@ -1708,18 +1657,17 @@
 
                 if (remark === 'D') {
                     distEn.push(paper.name);
-                    distHi.push(toHindiCode(paper.name));
+                    distHi.push(paper.name);
                 }
 
                 if (remark === 'F') {
                     failEn.push(paper.name);
-                    failHi.push(toHindiCode(paper.name));
+                    failHi.push(paper.name);
                 }
 
                 html += `
                     <tr>
                         <td class="sub">
-                            <div class="hi">${esc(toHindiCode(paper.name))}</div>
                             <div class="en">${esc(paper.name)}</div>
                         </td>
                         <td class="num">${PAPER_MAX}</td>
@@ -1841,9 +1789,13 @@
 
             console.log('MD/MS Part-II Marks:', {
                 enrollment: pick(st, F.enrollNo),
+                paper1SubjectName: pick(st, F.paper1SubjectName),
                 paper1: pick(st, F.paper1Marks),
+                paper2SubjectName: pick(st, F.paper2SubjectName),
                 paper2: pick(st, F.paper2Marks),
+                paper3SubjectName: pick(st, F.paper3SubjectName),
                 paper3: pick(st, F.paper3Marks),
+                paper4SubjectName: pick(st, F.paper4SubjectName),
                 paper4: pick(st, F.paper4Marks),
                 practical: practical,
                 grandTotal: grandTotal,
@@ -1937,53 +1889,28 @@
         const $id = id => document.getElementById(id);
 
         function openPrintPopup() {
-            $id('printSerialNo').value =
-                $id('serialNo').textContent.trim();
+            $id('serialNo').textContent = '';
+            $id('folioNo').textContent = '';
+            $id('serialbottom').textContent = '';
 
-            $id('printFolioNo').value =
-                $id('folioNo').textContent.trim();
+            window.print();
+        }
 
-            $id('printBottomSerial').value =
-                $id('serialbottom').textContent.trim();
-
-            $id('printModal').style.display = 'flex';
-            $id('printSerialNo').focus();
+        function closePrintPopup() {
+            // Popup disabled
         }
 
         function closePrintPopup() {
             $id('printModal').style.display = 'none';
         }
 
-        function saveAndPrint() {
-            const serialNo = $id('printSerialNo').value.trim();
-            const folioNo = $id('printFolioNo').value.trim();
-            const bottomNo = $id('printBottomSerial').value.trim();
+               function saveAndPrint() {
+            // Serial No., Folio No. aur Bottom Serial No. blank rahenge.
+            $id('serialNo').textContent = '';
+            $id('folioNo').textContent = '';
+            $id('serialbottom').textContent = '';
 
-            if (!serialNo) {
-                alert('Please enter Serial No.');
-                $id('printSerialNo').focus();
-                return;
-            }
-
-            if (!folioNo) {
-                alert('Please enter Folio No.');
-                $id('printFolioNo').focus();
-                return;
-            }
-
-            if (!bottomNo) {
-                alert('Please enter Bottom Serial No.');
-                $id('printBottomSerial').focus();
-                return;
-            }
-
-            $id('serialNo').textContent = serialNo;
-            $id('folioNo').textContent = folioNo;
-            $id('serialbottom').textContent = bottomNo;
-
-            closePrintPopup();
-
-            setTimeout(() => window.print(), 200);
+            window.print();
         }
 
         document.addEventListener('keydown', e => {
@@ -2009,7 +1936,6 @@
 
         document.addEventListener('DOMContentLoaded', loadMarksheet);
     </script>
-
 
 </body>
 </html>
