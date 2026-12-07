@@ -224,10 +224,17 @@ namespace NIAUNIVERSITYPANEL.Controllers
             return View();
         }
 
-        public IActionResult StudentmarksheettMDMSII(string enrollmentNumber,string ExamId)
+        public IActionResult StudentmarksheettMDMSII(
+       string enrollmentNumber,
+       string examName)
         {
-            ViewBag.enrollment=enrollmentNumber;
-            ViewBag.examId=ExamId;
+            ViewBag.enrollment = enrollmentNumber;
+
+            ViewBag.examName = examName;
+
+            // Existing view compatibility
+            ViewBag.examId = examName;
+
             return View();
         }
 

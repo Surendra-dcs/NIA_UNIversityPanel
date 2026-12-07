@@ -518,16 +518,19 @@
 
     }
 
-     function verifyForm(id, rollNumber) {
+         function verifyForm(id, rollNumber) {
+
         let checkbox = $(`.rowCheckbox[value="${id}"]`);
-        var examinnerMobile = '@Context.Session.GetString("Mobile")';
+        var examinerMobile = '@Context.Session.GetString("Mobile")';
 
         if (!checkbox.prop('checked')) {
             alert("Please select checkbox first");
             return;
         }
-        if (!confirm("Are you sure you want to verify this student?"))
+
+        if (!confirm("Are you sure you want to verify this student?")) {
             return;
+        }
 
         $.ajax({
             url: ApiBaseUrl + 'StudentEnrollment/StudentformVerify',
@@ -536,14 +539,27 @@
             data: JSON.stringify({
                 id: id,
                 RollNumber: rollNumber,
-                Mobile: examinnerMobile
+                Mobile: examinerMobile
             }),
-            success: function () {
+
+            success: function (response) {
+                console.log("Success Response:", response);
                 alert("Student verified successfully");
-                table.ajax.reload();
+                table.ajax.reload(null, false);
             },
-            error: function () {
-                alert("Verification failed");
+
+            error: function (xhr, status, error) {
+
+                console.log("Status Code:", xhr.status);
+                console.log("Status:", status);
+                console.log("Error:", error);
+                console.log("API Response:", xhr.responseText);
+
+                alert(
+                    "Verification failed\n" +
+                    "Status Code: " + xhr.status +
+                    "\nError: " + xhr.responseText
+                );
             }
         });
     }

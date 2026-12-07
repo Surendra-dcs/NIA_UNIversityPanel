@@ -1,4 +1,5 @@
-﻿$(document).ready(function () {
+﻿
+$(document).ready(function () {
 
     console.log("Student Result MD/MS Part-II Loaded");
 
@@ -268,7 +269,7 @@
                                 <a href="javascript:void(0)"
                                    class="enrollment-link"
                                    data-enrollment="${escapeStudentResultText(student.enrollment)}"
-                                   data-examid="${escapeStudentResultText(selectedExam)}">
+                                   data-examname="${escapeStudentResultText(selectedExam)}">
                                     ${escapeStudentResultText(student.enrollment)}
                                 </a>
                             </td>
@@ -304,25 +305,26 @@
     };
 
     // =====================================================
-    // ENROLLMENT NUMBER CLICK
+    // ENROLLMENT NUMBER CLICK - OPEN MARKSHEET
     // =====================================================
 
     $(document).on("click", ".enrollment-link", function () {
 
         const enrollmentNumber = $(this).attr("data-enrollment");
-        const examId = $(this).attr("data-examid");
+        const selectedExamName = $(this).attr("data-examname");
 
-        if (!enrollmentNumber || !examId) {
-            alert("Enrollment Number or Exam information missing.");
+        if (!enrollmentNumber || !selectedExamName) {
+            alert("Enrollment Number or Exam Name missing.");
             return;
         }
 
-        // Existing marksheet route
         const url =
             "/Exam/StudentmarksheettMDMSII?enrollmentNumber=" +
             encodeURIComponent(enrollmentNumber) +
-            "&examId=" +
-            encodeURIComponent(examId);
+            "&examName=" +
+            encodeURIComponent(selectedExamName);
+
+        console.log("Opening MD/MS Part-II Marksheet:", url);
 
         window.open(url, "_blank");
     });
