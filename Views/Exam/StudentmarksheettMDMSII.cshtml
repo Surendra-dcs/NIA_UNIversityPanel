@@ -24,9 +24,9 @@
 
     <style>
         /* =====================================================================
-                                   SELF-HOSTED FONTS  (wwwroot/fonts/marksheet/)
-                                   File na mile to browser apne aap Google Fonts / system font use karega.
-                                   ===================================================================== */
+                                                   SELF-HOSTED FONTS  (wwwroot/fonts/marksheet/)
+                                                   File na mile to browser apne aap Google Fonts / system font use karega.
+                                                   ===================================================================== */
         @@font-face {
             font-family: "NIA Sans Devanagari";
             font-weight: 400;
@@ -68,8 +68,8 @@
         }
 
         /* =====================================================================
-                                   FONT SYSTEM
-                                   ===================================================================== */
+                                                   FONT SYSTEM
+                                                   ===================================================================== */
         :root {
             --hi: "NIA Sans Devanagari", "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif;
             --serif: "NIA Tinos", "Tinos", "Times New Roman", Times, serif;
@@ -429,10 +429,11 @@
         }
 
         .stmt {
+            display: block;
+            width: 100%;
             text-align: center;
-            margin: 2.5mm -4.5mm 0;
+            margin: 3mm 0 0;
             white-space: nowrap;
-            margin-top: 3mm;
         }
 
             .stmt .en {
@@ -451,12 +452,45 @@
 
         .course {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4mm;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            grid-template-rows: 29px 25px 21px;
+            column-gap: 4mm;
+            row-gap: 0;
             margin-top: 1mm;
             text-align: center;
             white-space: nowrap;
+            align-items: center;
         }
+
+            .course .hi-course {
+                grid-column: 1;
+                grid-row: 1;
+            }
+
+            .course .en-course {
+                grid-column: 2;
+                grid-row: 1;
+            }
+
+            .course .hi-sub {
+                grid-column: 1;
+                grid-row: 2;
+            }
+
+            .course .en-sub {
+                grid-column: 2;
+                grid-row: 2;
+            }
+
+            .course .hi-exam {
+                grid-column: 1;
+                grid-row: 3;
+            }
+
+            .course .en-exam {
+                grid-column: 2;
+                grid-row: 3;
+            }
 
             .course .hi-course, .course .en-course {
                 height: 29px;
@@ -920,16 +954,14 @@
                 </div>
 
                 <div class="course">
-                    <div>
-                        <div class="hi-course" id="courseHi"></div>
-                        <div class="hi-sub" id="specHi"></div>
-                        <div class="hi-exam" id="examHi"></div>
-                    </div>
-                    <div>
-                        <div class="en-course" id="courseEn"></div>
-                        <div class="en-sub" id="specEn"></div>
-                        <div class="en-exam" id="examEn"></div>
-                    </div>
+                    <div class="hi-course" id="courseHi"></div>
+                    <div class="en-course" id="courseEn"></div>
+
+                    <div class="hi-sub" id="specHi"></div>
+                    <div class="en-sub" id="specEn"></div>
+
+                    <div class="hi-exam" id="examHi"></div>
+                    <div class="en-exam" id="examEn"></div>
                 </div>
 
                 <div class="stu">
@@ -1124,29 +1156,34 @@
             stmtHi: ['StatementHi', 'StatementTitleHindi'],
             courseEn: ['CourseName', 'CourseNameEn'],
             courseHi: ['CourseHindiName', 'CourseNameHindi', 'ExamnameHindi'],
-            specEn: ['SubjectNameCourseWise'],
-            specHi: ['SubjectHindiNameCourseWise'],
+            specEn: ['SubjectNameCourseWise', 'SubjectName', 'SpecializationName'],
+            specHi: ['SubjectHindiNameCourseWise', 'SubjectNameHindiCourseWise', 'SubjectNameCourseWiseHindi', 'SubjectHindiName', 'SpecializationHindiName'],
             heldOn: ['ExamHeld', 'ExamHeldOn', 'ExamMonthYear'],
 
-            nameHi: ['CandidateHindi', 'CandidateHindiName', 'CondidateHindi'],
-            nameEn: ['CandidateName'],
-            fatherHi: ['FatherHindiName'],
-            fatherEn: ['FatherName'],
-            motherHi: ['MotherHindiName'],
-            motherEn: ['MotherName'],
+            // Student / parent names (Hindi + English)
+            nameHi: ['CandidateHindi', 'CandidateHindiName', 'CandidateNameHindi', 'CandidateNameHi', 'CondidateHindi'],
+            nameEn: ['CandidateName', 'CandidateNameEnglish'],
+            fatherHi: ['FatherHindiName', 'FatherNameHindi', 'FatherNameHi'],
+            fatherEn: ['FatherName', 'FatherEnglishName'],
+            motherHi: ['MotherHindiName', 'MotherNameHindi', 'MotherNameHi'],
+            motherEn: ['MotherName', 'MotherEnglishName'],
 
             rollNo: ['RollNumber', 'RollNo'],
             enrollNo: ['EnrollmentNumber', 'EnrollmentNo'],
-            attempt: ['Attempt'],
+            attempt: ['Attempt', 'AttemptNo', 'AttemptNumber', 'AttemptCount', 'ExamAttempt', 'NoOfAttempt', 'NoOfAttempts'],
             resultDate: ['Declaredate', 'ResultDate'],
             result: ['Result'],
             grandTotal: ['GrandTotal'],
 
-            // Actual theory subject names from tbl_TR_MDMSPartII_Excel
+            // Theory subject names from tbl_TR_MDMSPartII_Excel
             paper1SubjectName: ['Paper1SubjectName'],
+            paper1SubjectHindi: ['Paper1SubjectNameHindi'],
             paper2SubjectName: ['Paper2SubjectName'],
+            paper2SubjectHindi: ['Paper2SubjectNameHindi'],
             paper3SubjectName: ['Paper3SubjectName'],
+            paper3SubjectHindi: ['Paper3SubjectNameHindi'],
             paper4SubjectName: ['Paper4SubjectName'],
+            paper4SubjectHindi: ['Paper4SubjectNameHindi'],
 
             paper1Marks: ['Paper1Marks'],
             paper1Distinction: ['Paper1Distinction'],
@@ -1326,7 +1363,7 @@
         };
 
         const SPEC_HI = [
-            [/agad/i, 'अगदतंत्र'],
+            [/agad\s*tantra|agad/i, 'अगद तंत्र'],
             [/kaya\s*chikitsa/i, 'कायचिकित्सा'],
             [/panch\s*karma/i, 'पंचकर्म'],
             [/rasa\s*shastra/i, 'रसशास्त्र एवं भैषज्य कल्पना'],
@@ -1354,27 +1391,40 @@
 
             const s = String(full || '').replace(/\s+/g, ' ').trim();
 
-            const m = s.match(
-                /^(M\.?\s*D|M\.?\s*S|Ph\.?\s*D)\.?\s*\(\s*(?:Ay|Ayu|Ayurveda)\.?\s*\)\s*(.*?)\s*Part[\s\-–]*([IVX]+|\d)\b/i
-            );
+            // Supports M.D., M.S., MD/MS and Ph.D. exam-name formats.
+            const degreeMatch = s.match(/^(M\.?\s*D\s*\/\s*M\.?\s*S|M\.?\s*D|M\.?\s*S|Ph\.?\s*D)\.?\s*(?:\(\s*(?:Ay|Ayu|Ayurveda)\.?\s*\)|(?:Ay|Ayu|Ayurveda)\b)?\s*(.*?)\s*Part[\s\-–]*([A-Za-z0-9]+)\b/i);
 
-            if (m) {
-                out.deg = DEGREES[
-                    m[1].replace(/[\s.]/g, '').toUpperCase()
-                ] || null;
+            if (degreeMatch) {
+                const degreeKey = degreeMatch[1].replace(/[\s.]/g, '').toUpperCase();
+                // MD/MS Part-II marksheets use the M.D. (Ayurveda) title pattern.
+                const mappedDegree = degreeKey === 'MD/MS' ? 'MD' : degreeKey;
 
-                out.spec = m[2].trim();
-                out.part = ROMAN[m[3]] || m[3].toUpperCase();
+                out.deg = DEGREES[mappedDegree] || null;
+                out.spec = degreeMatch[2].trim();
+
+                const rawPart = degreeMatch[3].toUpperCase();
+                const partMap = {
+                    'I': 'I', '1': 'I', 'IST': 'I',
+                    'II': 'II', '2': 'II', 'IIND': 'II', '2ND': 'II',
+                    'III': 'III', '3': 'III', 'IIIRD': 'III', '3RD': 'III',
+                    'IV': 'IV', '4': 'IV', 'IVTH': 'IV', '4TH': 'IV'
+                };
+                out.part = partMap[rawPart] || rawPart;
             }
 
-            const h = s.match(/\(\s*([A-Za-z]+)[\s,\-]*(\d{4})\s*\)/) ||
+            // Prefer an explicit month/year; otherwise still extract the year
+            // from batch labels such as "(Batch-2023)".
+            const monthYear = s.match(/\(\s*([A-Za-z]+)[\s,\-]*(\d{4})\s*\)/) ||
                 String(session || '').match(/([A-Za-z]+)[\s(,\-]*(\d{4})/);
 
-            if (h) {
-                out.month = h[1].charAt(0).toUpperCase() +
-                    h[1].slice(1).toLowerCase();
-
-                out.year = h[2];
+            if (monthYear) {
+                out.month = monthYear[1].charAt(0).toUpperCase() +
+                    monthYear[1].slice(1).toLowerCase();
+                out.year = monthYear[2];
+            } else {
+                const yearMatch = s.match(/\b(20\d{2})\b/) ||
+                    String(session || '').match(/\b(20\d{2})\b/);
+                if (yearMatch) out.year = yearMatch[1];
             }
 
             return out;
@@ -1533,29 +1583,71 @@
             const isFinal = part === 'II';
             const year = ex.year;
 
-            const stmtEn = pick(st, F.stmtEn) || (ex.deg
-                ? `Statement of Marks obtained at the ${ex.deg.en.toUpperCase()} PART-${part}${isFinal ? ' (Final)' : ''} Examination-${year}`
-                : '');
+            // ---------- Statement heading ----------
+            // Use the requested bilingual heading for MD/MS Part-II.
+            // The same batch/examination year is used in both title lines.
+            const statementYear = year || '2023';
+            const isMdMsPartTwo = !!ex.deg && part === 'II';
 
-            const stmtHi = pick(st, F.stmtHi) || (ex.deg
-                ? `${ex.deg.abbrHi} पार्ट-${partHi}${isFinal ? ' (अंतिम)' : ''} परीक्षा-${year} में प्राप्त अंकों का विवरण`
-                : '');
+            const stmtEn = isMdMsPartTwo
+                ? `Statement of Marks obtained at the MD/MS PART-II Batch${statementYear} (Final) Examination-${statementYear}`
+                : (pick(st, F.stmtEn) || (ex.deg
+                    ? `Statement of Marks obtained at the ${ex.deg.en.toUpperCase()} PART-${part}${isFinal ? ' (Final)' : ''} Examination-${year}`
+                    : ''));
+
+             const stmtHi = isMdMsPartTwo
+        ? `एम.डी./एम.एस. पार्ट-द्वितीय बैच ${statementYear} (अंतिम) परीक्षा-${statementYear} में प्राप्त अंकों का विवरण`
+        : (pick(st, F.stmtHi) || (ex.deg
+            ? `${ex.deg.abbrHi} पार्ट-${partHi}${isFinal ? ' (अंतिम)' : ''} परीक्षा-${year} में प्राप्त अंकों का विवरण`
+            : ''));
 
             setText('stmtEn', stmtEn);
             setText('stmtHi', stmtHi);
 
-            // ---------- Course ----------
-            const courseEn = pick(st, F.courseEn) ||
-                (ex.deg ? `${ex.deg.en} Part-${part}` : pick(st, F.examFull));
+            // ---------- Course / Specialization ----------
+            const rawCourseEn = pick(st, F.courseEn);
+            const rawCourseHi = pick(st, F.courseHi);
+            let specEnCol = pickAny(data, F.specEn);
+            let specHiCol = pickAny(data, F.specHi);
 
-            const courseHi = pick(st, F.courseHi) ||
-                (ex.deg ? `${ex.deg.hi} भाग-${partHi}` : '');
+            // Some API responses put "Agad Tantra" / "अगद तंत्र" in the
+            // CourseName fields. Treat those values as specialization instead.
+            const isSpecializationEnglish = value =>
+                /agad\s*tantra|kaya\s*chikitsa|panch\s*karma|rasa\s*shastra|dravya\s*guna|kaumar|bal\s*roga|prasuti|stri\s*roga|shalakya|shalya|rachana|kriya\s*sharir|roga\s*nidan|vikriti|swastha|samhita|siddhant|manas/i.test(String(value || ''));
 
-            const specEnCol = pickAny(data, F.specEn);
-            const specHiCol = pickAny(data, F.specHi);
+            const detectedHindiSpec = /अगद\\s*तंत्र/.test(rawCourseHi)
+                ? 'अगद तंत्र'
+                : '';
+            if (!specEnCol && isSpecializationEnglish(rawCourseEn)) {
+                specEnCol = rawCourseEn;
+            }
+            if (!specHiCol && detectedHindiSpec) {
+                specHiCol = detectedHindiSpec;
+            }
 
-            const specEn = specEnCol || ex.spec;
-            const specHi = specHiCol || specToHindi(specEn);
+            const courseEn = ex.deg
+                ? `${ex.deg.en} Part-${part}`
+                : (isSpecializationEnglish(rawCourseEn) ? '' : rawCourseEn);
+
+            const courseHi = ex.deg
+                ? `${ex.deg.hi} भाग-${partHi}`
+                : (detectedHindiSpec ? '' : rawCourseHi);
+
+            const specEnRaw = specEnCol || ex.spec;
+            const specEn = /agad\\s*tantra/i.test(specEnRaw)
+                ? 'Agada Tantra'
+                : specEnRaw;
+            const specSearchText = [
+                specEnCol,
+                ex.spec,
+                pick(st, F.examFull),
+                rawCourseEn,
+                pick(st, F.specEn)
+            ].filter(Boolean).join(' ');
+
+            const specHi = specHiCol ||
+                specToHindi(specSearchText) ||
+                (/agad\s*tantra/i.test(specSearchText) ? 'अगद तंत्र' : '');
 
             setText('courseEn', courseEn);
             setText('courseHi', courseHi);
@@ -1586,7 +1678,8 @@
 
             setText('rollNo', pick(st, F.rollNo));
             setText('enrollNo', pick(st, F.enrollNo));
-            setHtml('attempt', ordinalHtml(pick(st, F.attempt)));
+            const attemptValue = pick(st, F.attempt); // Read Attempt from the first API row (database column returned by Stored Procedure).
+            setHtml('attempt', ordinalHtml(attemptValue));
             setText('resultDate', formatDate(pick(st, F.resultDate)));
 
             // =================================================
@@ -1600,21 +1693,25 @@
             // Actual subject names are fetched dynamically from API.
             const papers = [
                 {
+                    nameHi: pick(st, F.paper1SubjectHindi),
                     name: pick(st, F.paper1SubjectName) || 'Paper-I',
                     marks: pick(st, F.paper1Marks),
                     distinction: pick(st, F.paper1Distinction)
                 },
                 {
+                    nameHi: pick(st, F.paper2SubjectHindi),
                     name: pick(st, F.paper2SubjectName) || 'Paper-II',
                     marks: pick(st, F.paper2Marks),
                     distinction: pick(st, F.paper2Distinction)
                 },
                 {
+                    nameHi: pick(st, F.paper3SubjectHindi),
                     name: pick(st, F.paper3SubjectName) || 'Paper-III',
                     marks: pick(st, F.paper3Marks),
                     distinction: pick(st, F.paper3Distinction)
                 },
                 {
+                    nameHi: pick(st, F.paper4SubjectHindi),
                     name: pick(st, F.paper4SubjectName) || 'Paper-IV',
                     marks: pick(st, F.paper4Marks),
                     distinction: pick(st, F.paper4Distinction)
@@ -1657,17 +1754,18 @@
 
                 if (remark === 'D') {
                     distEn.push(paper.name);
-                    distHi.push(paper.name);
+                    distHi.push(paper.nameHi || paper.name);
                 }
 
                 if (remark === 'F') {
                     failEn.push(paper.name);
-                    failHi.push(paper.name);
+                    failHi.push(paper.nameHi || paper.name);
                 }
 
                 html += `
                     <tr>
                         <td class="sub">
+                            ${paper.nameHi ? `<div class="hi">${esc(paper.nameHi)}</div>` : ''}
                             <div class="en">${esc(paper.name)}</div>
                         </td>
                         <td class="num">${PAPER_MAX}</td>
@@ -1789,12 +1887,18 @@
 
             console.log('MD/MS Part-II Marks:', {
                 enrollment: pick(st, F.enrollNo),
+                attempt: attemptValue,
+                availableAttemptFields: Object.keys(st || {}).filter(k => /attempt/i.test(k)),
+                paper1SubjectNameHindi: pick(st, F.paper1SubjectHindi),
                 paper1SubjectName: pick(st, F.paper1SubjectName),
                 paper1: pick(st, F.paper1Marks),
+                paper2SubjectNameHindi: pick(st, F.paper2SubjectHindi),
                 paper2SubjectName: pick(st, F.paper2SubjectName),
                 paper2: pick(st, F.paper2Marks),
+                paper3SubjectNameHindi: pick(st, F.paper3SubjectHindi),
                 paper3SubjectName: pick(st, F.paper3SubjectName),
                 paper3: pick(st, F.paper3Marks),
+                paper4SubjectNameHindi: pick(st, F.paper4SubjectHindi),
                 paper4SubjectName: pick(st, F.paper4SubjectName),
                 paper4: pick(st, F.paper4Marks),
                 practical: practical,
