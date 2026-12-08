@@ -24,9 +24,9 @@
 
     <style>
         /* =====================================================================
-                                                   SELF-HOSTED FONTS  (wwwroot/fonts/marksheet/)
-                                                   File na mile to browser apne aap Google Fonts / system font use karega.
-                                                   ===================================================================== */
+                                                           SELF-HOSTED FONTS  (wwwroot/fonts/marksheet/)
+                                                           File na mile to browser apne aap Google Fonts / system font use karega.
+                                                           ===================================================================== */
         @@font-face {
             font-family: "NIA Sans Devanagari";
             font-weight: 400;
@@ -68,8 +68,8 @@
         }
 
         /* =====================================================================
-                                                   FONT SYSTEM
-                                                   ===================================================================== */
+                                                           FONT SYSTEM
+                                                           ===================================================================== */
         :root {
             --hi: "NIA Sans Devanagari", "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif;
             --serif: "NIA Tinos", "Tinos", "Times New Roman", Times, serif;
@@ -308,6 +308,13 @@
             font-weight: 700;
             line-height: 1.25;
         }
+
+            /* Folio No. ke liye 12 digits ki jagah reserve rahegi. */
+            .meta-top .folio #folioNo {
+                display: inline-block;
+                min-width: 28mm;
+                text-align: left;
+            }
 
             .meta-top span {
                 font-family: var(--serif);
@@ -1101,7 +1108,7 @@
         </div>
     </div>
 
-    @* <div id="printModal" class="print-modal">
+    <div id="printModal" class="print-modal">
         <div class="print-modal-content">
 
             <div class="print-modal-header">
@@ -1132,7 +1139,7 @@
             </div>
 
         </div>
-    </div> *@
+    </div>
 
     <script>
         // =====================================================
@@ -1449,6 +1456,7 @@
         function toHindiCode(code) {
             return String(code || '')
                 .replace(/\bMD\b/gi, 'एमडी')
+                .replace(/\bMS\b/gi, 'एमएस')
                 .replace(/\bPR\b/gi, 'प्रायो.');
         }
 
@@ -1690,27 +1698,53 @@
             const PAPER_MAX = 100;
             const PAPER_MIN = 50;
 
+            // ---------- MD / MS Subject Prefix ----------
+            // Shalya, Shalakya and Prasuti Evam Stree Roga are MS subjects.
+            // All other MD/MS specializations use the MD prefix.
+            const specializationText = [
+                specEnCol,
+                specHiCol,
+                ex.spec,
+                pick(st, F.examFull),
+                rawCourseEn,
+                rawCourseHi
+            ].filter(Boolean).join(' ');
+
+            const isMSCourse =
+                /shalya|shalakya|prasuti|stree\s*roga|stri\s*roga|शल्य|शालाक्य|प्रसूति.*स्त्री/i.test(specializationText);
+
+            const degreePrefix = isMSCourse ? 'MS' : 'MD';
+            const degreePrefixHindi = isMSCourse ? 'एमएस' : 'एमडी';
+
             // Actual subject names are fetched dynamically from API.
             const papers = [
                 {
+                    code: `${degreePrefix}-1`,
+                    codeHi: `${degreePrefixHindi}-1`,
                     nameHi: pick(st, F.paper1SubjectHindi),
                     name: pick(st, F.paper1SubjectName) || 'Paper-I',
                     marks: pick(st, F.paper1Marks),
                     distinction: pick(st, F.paper1Distinction)
                 },
                 {
+                    code: `${degreePrefix}-2`,
+                    codeHi: `${degreePrefixHindi}-2`,
                     nameHi: pick(st, F.paper2SubjectHindi),
                     name: pick(st, F.paper2SubjectName) || 'Paper-II',
                     marks: pick(st, F.paper2Marks),
                     distinction: pick(st, F.paper2Distinction)
                 },
                 {
+                    code: `${degreePrefix}-3`,
+                    codeHi: `${degreePrefixHindi}-3`,
                     nameHi: pick(st, F.paper3SubjectHindi),
                     name: pick(st, F.paper3SubjectName) || 'Paper-III',
                     marks: pick(st, F.paper3Marks),
                     distinction: pick(st, F.paper3Distinction)
                 },
                 {
+                    code: `${degreePrefix}-4`,
+                    codeHi: `${degreePrefixHindi}-4`,
                     nameHi: pick(st, F.paper4SubjectHindi),
                     name: pick(st, F.paper4SubjectName) || 'Paper-IV',
                     marks: pick(st, F.paper4Marks),
@@ -1753,20 +1787,20 @@
                 sumMin += PAPER_MIN;
 
                 if (remark === 'D') {
-                    distEn.push(paper.name);
-                    distHi.push(paper.nameHi || paper.name);
+                    distEn.push(`(${paper.code}) ${paper.name}`);
+                    distHi.push(`(${paper.codeHi}) ${paper.nameHi || paper.name}`);
                 }
 
                 if (remark === 'F') {
-                    failEn.push(paper.name);
-                    failHi.push(paper.nameHi || paper.name);
+                    failEn.push(`(${paper.code}) ${paper.name}`);
+                    failHi.push(`(${paper.codeHi}) ${paper.nameHi || paper.name}`);
                 }
 
                 html += `
                     <tr>
                         <td class="sub">
-                            ${paper.nameHi ? `<div class="hi">${esc(paper.nameHi)}</div>` : ''}
-                            <div class="en">${esc(paper.name)}</div>
+                            <div class="hi">(${esc(paper.codeHi)}) - ${esc(paper.nameHi || '')}</div>
+                            <div class="en">(${esc(paper.code)}) - ${esc(paper.name)}</div>
                         </td>
                         <td class="num">${PAPER_MAX}</td>
                         <td class="num">${PAPER_MIN}</td>
@@ -1842,7 +1876,7 @@
                 failHi.length = 0;
 
                 failEn.push(requiredSubjects);
-                failHi.push(requiredSubjects);
+                failHi.push(toHindiCode(requiredSubjects));
             }
 
             // ---------- Distinction / Grace / Fail Summary ----------
@@ -1993,28 +2027,29 @@
         const $id = id => document.getElementById(id);
 
         function openPrintPopup() {
-            $id('serialNo').textContent = '';
-            $id('folioNo').textContent = '';
-            $id('serialbottom').textContent = '';
+            // Har print se pehle Serial No., Folio No. aur Bottom Serial No. fill karne ke liye popup kholein.
+            $id('printSerialNo').value = $id('serialNo').textContent.trim();
+            $id('printFolioNo').value = $id('folioNo').textContent.trim();
+            $id('printBottomSerial').value = $id('serialbottom').textContent.trim();
 
-            window.print();
-        }
-
-        function closePrintPopup() {
-            // Popup disabled
+            $id('printModal').style.display = 'flex';
+            $id('printSerialNo').focus();
         }
 
         function closePrintPopup() {
             $id('printModal').style.display = 'none';
         }
 
-               function saveAndPrint() {
-            // Serial No., Folio No. aur Bottom Serial No. blank rahenge.
-            $id('serialNo').textContent = '';
-            $id('folioNo').textContent = '';
-            $id('serialbottom').textContent = '';
+        function saveAndPrint() {
+            // Popup mein bhari hui values marksheet par show hongi aur print mein bhi aayengi.
+            $id('serialNo').textContent = $id('printSerialNo').value.trim();
+            $id('folioNo').textContent = $id('printFolioNo').value.trim();
+            $id('serialbottom').textContent = $id('printBottomSerial').value.trim();
 
-            window.print();
+            closePrintPopup();
+
+            // Modal band hone ke baad print dialog open karein.
+            setTimeout(() => window.print(), 150);
         }
 
         document.addEventListener('keydown', e => {
