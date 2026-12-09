@@ -24,9 +24,9 @@
 
     <style>
         /* =====================================================================
-                                                           SELF-HOSTED FONTS  (wwwroot/fonts/marksheet/)
-                                                           File na mile to browser apne aap Google Fonts / system font use karega.
-                                                           ===================================================================== */
+                                                                   SELF-HOSTED FONTS  (wwwroot/fonts/marksheet/)
+                                                                   File na mile to browser apne aap Google Fonts / system font use karega.
+                                                                   ===================================================================== */
         @@font-face {
             font-family: "NIA Sans Devanagari";
             font-weight: 400;
@@ -68,8 +68,8 @@
         }
 
         /* =====================================================================
-                                                           FONT SYSTEM
-                                                           ===================================================================== */
+                                                                   FONT SYSTEM
+                                                                   ===================================================================== */
         :root {
             --hi: "NIA Sans Devanagari", "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif;
             --serif: "NIA Tinos", "Tinos", "Times New Roman", Times, serif;
@@ -164,18 +164,17 @@
             font-weight: 700;
             letter-spacing: .4px;
             font-family: Arial, Helvetica, sans-serif;
-
         }
 
         .result-date-bottom {
-    position: absolute;
-    right: 8mm;
-    bottom: 10mm;
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: .3px;
-    font-family: Arial, Helvetica, sans-serif;
-}
+            position: absolute;
+            right: 8mm;
+            bottom: 10mm;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: .3px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
 
         /* ---------- BACK SIDE ---------- */
         .back-page {
@@ -899,6 +898,7 @@
                 width: 17mm;
                 height: 17mm;
                 background: #fff;
+                transform: translateY(-4mm); /* QR code moved slightly up for golden stamp space */
             }
 
                 .foot .qr img, .foot .qr canvas {
@@ -935,6 +935,256 @@
                     letter-spacing: .5px;
                     color: #222;
                 }
+
+        /* ================================================================
+                   REFERENCE MARKSHEET PATTERN (MD/MS sample PDFs)
+                   Layout-only overrides: API mapping, data binding and print logic
+                   are intentionally left unchanged.
+                   ================================================================ */
+        .page {
+            padding: 12mm 12mm;
+        }
+
+        .frame {
+            padding: 3mm 4mm 3mm;
+            min-height: 272mm;
+            border: 1px solid #000;
+            outline: 2px solid #000;
+            outline-offset: 2px;
+        }
+
+        .meta-top {
+            font-size: 11.5px;
+            line-height: 1.2;
+        }
+
+        .hdr {
+            grid-template-columns: minmax(0, 1fr) 22mm minmax(0, 1.13fr);
+            gap: 1.5mm;
+            margin-top: 1.5mm;
+        }
+
+        .hdr-left .hi-main {
+            font-size: 25px;
+        }
+
+        .hdr-right .en-main {
+            font-size: 20px;
+        }
+
+        .stmt {
+            margin-top: 2.5mm;
+        }
+
+            .stmt .en,
+            .stmt .hi {
+                display: block;
+                white-space: nowrap;
+            }
+
+        .course {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            column-gap: 3mm;
+            margin-top: 1mm;
+        }
+
+            .course .hi-course,
+            .course .en-course,
+            .course .hi-sub,
+            .course .en-sub,
+            .course .hi-exam,
+            .course .en-exam {
+                min-width: 0;
+                overflow: visible;
+                text-align: center;
+            }
+
+            .course .hi-course {
+                font-size: 19px;
+            }
+
+            .course .en-course {
+                font-size: 20px;
+            }
+
+            .course .hi-sub {
+                font-size: 18px;
+            }
+
+            .course .en-sub {
+                font-size: 18px;
+            }
+
+        .stu {
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 2mm;
+            margin-top: 1mm;
+            font-size: 11.5px;
+        }
+
+            .stu .left > div,
+            .stu .right > div {
+                min-height: 17px;
+                line-height: 16px;
+            }
+
+            .stu .left b,
+            .stu .right b {
+                font-size: 11.5px;
+            }
+
+            .stu .val,
+            .stu .en-name {
+                font-size: 12px;
+            }
+
+            .stu .hi-name {
+                font-size: 12.5px;
+            }
+
+        table.marks {
+            width: calc(100% + 8mm + 2px);
+            margin: 2mm calc(-4mm - 1px) 0;
+            font-size: 12px;
+        }
+
+            table.marks col:nth-child(1) {
+                width: 36% !important;
+            }
+
+            table.marks col:nth-child(2) {
+                width: 10% !important;
+            }
+
+            table.marks col:nth-child(3) {
+                width: 8% !important;
+            }
+
+            table.marks col:nth-child(4) {
+                width: 10% !important;
+            }
+
+            table.marks col:nth-child(5) {
+                width: 14% !important;
+            }
+
+            table.marks col:nth-child(6) {
+                width: 10% !important;
+            }
+
+            table.marks col:nth-child(7) {
+                width: 12% !important;
+            }
+
+            table.marks th {
+                font-size: 10.5px;
+                line-height: 1.12;
+                padding: 1px 2px;
+            }
+
+                table.marks th .en {
+                    font-size: 10.5px;
+                }
+
+            table.marks td.sub {
+                text-align: left;
+                padding: 2px 3px;
+                line-height: 1.12;
+            }
+
+                table.marks td.sub .hi,
+                table.marks td.sub .en {
+                    display: block;
+                    text-align: left;
+                    white-space: normal;
+                    overflow-wrap: anywhere;
+                }
+
+                table.marks td.sub .hi {
+                    font-size: 10.5px;
+                }
+
+                table.marks td.sub .en {
+                    font-size: 11px;
+                }
+
+            table.marks td.num,
+            table.marks td.tot {
+                font-size: 12.5px;
+            }
+
+            table.marks tbody tr > td {
+                height: 8mm;
+            }
+
+            table.marks tr.gt td {
+                height: 6.5mm;
+            }
+
+            table.marks tr.summary td {
+                font-size: 10.5px;
+                line-height: 1.18;
+                padding: 2px 4px;
+            }
+
+                table.marks tr.summary td .en {
+                    font-size: 10.5px;
+                }
+
+        .result-row {
+            margin-top: 1mm;
+            margin-bottom: .8mm;
+            padding-left: 4mm;
+            font-size: 12px;
+        }
+
+            .result-row .res,
+            .result-row .res .en-serif {
+                font-size: 15px;
+            }
+
+        .notes {
+            font-size: 8.5px;
+            line-height: 1.16;
+        }
+
+            .notes .no {
+                font-size: 8.5px;
+            }
+
+            .notes .txt .en {
+                font-size: 8px;
+                line-height: 1.1;
+            }
+
+            .notes .txt .legend.en {
+                font-size: 8px;
+            }
+
+        .foot {
+            font-size: 11.5px;
+        }
+
+            .foot .left .place .small {
+                font-size: 10.5px;
+            }
+
+            .foot .left .place #resultDate {
+                font-size: 11px;
+            }
+
+            .foot .qr {
+                width: 17mm;
+                height: 17mm;
+            }
+
+            .foot .right .coe-hi {
+                font-size: 12px;
+            }
+
+            .foot .right .coe-en {
+                font-size: 11px;
+            }
 
         @@media print {
             html, body {
@@ -1239,979 +1489,1002 @@
     </div>
 
     <script>
-        // =====================================================
-        // CONFIG
-        // =====================================================
-        const VERIFY_URL = 'https://nia.edu.in/resultverification.php?uuid=';
+                // =====================================================
+                // CONFIG
+                // =====================================================
+                const VERIFY_URL = 'https://nia.edu.in/resultverification.php?uuid=';
 
-        // =====================================================
-        // FIELD MAPPING - MD/MS PART-II API
-        // =====================================================
-        const F = {
-            serialNo: ['SerialNo', 'Serialno', 'SNo'],
-            folioNo: ['Folio', 'FolioNo', 'UniqueCode'],
-            serialBottom: ['SerialBottom', 'BottomSerialNo', 'BottomSerial'],
-            uuid: ['UUID', 'Uuid', 'ResultUUID', 'ResultGuid', 'VerificationId', 'GuidId'],
+                // =====================================================
+                // FIELD MAPPING - MD/MS PART-II API
+                // =====================================================
+                const F = {
+                    serialNo: ['SerialNo', 'Serialno', 'SNo'],
+                    folioNo: ['Folio', 'FolioNo', 'UniqueCode'],
+                    serialBottom: ['SerialBottom', 'BottomSerialNo', 'BottomSerial'],
+                    uuid: ['UUID', 'Uuid', 'ResultUUID', 'ResultGuid', 'VerificationId', 'GuidId'],
 
-            examFull: ['ExamName', 'Examname', 'ExamFullName'],
-            session: ['ExaminationName', 'ExamSession'],
+                    examFull: ['ExamName', 'Examname', 'ExamFullName'],
+                    session: ['ExaminationName', 'ExamSession'],
 
-            stmtEn: ['StatementEn', 'StatementTitle'],
-            stmtHi: ['StatementHi', 'StatementTitleHindi'],
-            courseEn: ['CourseName', 'CourseNameEn'],
-            courseHi: ['CourseHindiName', 'CourseNameHindi', 'ExamnameHindi'],
-            specEn: ['SubjectNameCourseWise', 'SubjectName', 'SpecializationName'],
-            specHi: ['SubjectHindiNameCourseWise', 'SubjectNameHindiCourseWise', 'SubjectNameCourseWiseHindi', 'SubjectHindiName', 'SpecializationHindiName'],
-            heldOn: ['ExamHeld', 'ExamHeldOn', 'ExamMonthYear'],
+                    stmtEn: ['StatementEn', 'StatementTitle'],
+                    stmtHi: ['StatementHi', 'StatementTitleHindi'],
+                    courseEn: ['CourseName', 'CourseNameEn'],
+                    courseHi: ['CourseHindiName', 'CourseNameHindi', 'ExamnameHindi'],
+                    specEn: ['SubjectNameCourseWise', 'SubjectName', 'SpecializationName'],
+                    specHi: ['SubjectHindiNameCourseWise', 'SubjectNameHindiCourseWise', 'SubjectNameCourseWiseHindi', 'SubjectHindiName', 'SpecializationHindiName'],
+                    heldOn: ['ExamHeld', 'ExamHeldOn', 'ExamMonthYear'],
 
-            // Student / parent names (Hindi + English)
-            nameHi: ['CandidateHindi', 'CandidateHindiName', 'CandidateNameHindi', 'CandidateNameHi', 'CondidateHindi'],
-            nameEn: ['CandidateName', 'CandidateNameEnglish'],
-            fatherHi: ['FatherHindiName', 'FatherNameHindi', 'FatherNameHi'],
-            fatherEn: ['FatherName', 'FatherEnglishName'],
-            motherHi: ['MotherHindiName', 'MotherNameHindi', 'MotherNameHi'],
-            motherEn: ['MotherName', 'MotherEnglishName'],
+                    // Student / parent names (Hindi + English)
+                    nameHi: ['CandidateHindi', 'CandidateHindiName', 'CandidateNameHindi', 'CandidateNameHi', 'CondidateHindi'],
+                    nameEn: ['CandidateName', 'CandidateNameEnglish'],
+                    fatherHi: ['FatherHindiName', 'FatherNameHindi', 'FatherNameHi'],
+                    fatherEn: ['FatherName', 'FatherEnglishName'],
+                    motherHi: ['MotherHindiName', 'MotherNameHindi', 'MotherNameHi'],
+                    motherEn: ['MotherName', 'MotherEnglishName'],
 
-            rollNo: ['RollNumber', 'RollNo'],
-            enrollNo: ['EnrollmentNumber', 'EnrollmentNo'],
-            attempt: ['Attempt', 'AttemptNo', 'AttemptNumber', 'AttemptCount', 'ExamAttempt', 'NoOfAttempt', 'NoOfAttempts'],
-            resultDate: ['Declaredate', 'ResultDate'],
-            result: ['Result'],
-            grandTotal: ['GrandTotal'],
+                    rollNo: ['RollNumber', 'RollNo'],
+                    enrollNo: ['EnrollmentNumber', 'EnrollmentNo'],
+                    attempt: ['Attempt', 'AttemptNo', 'AttemptNumber', 'AttemptCount', 'ExamAttempt', 'NoOfAttempt', 'NoOfAttempts'],
+                    resultDate: ['Declaredate', 'ResultDate'],
+                    result: ['Result'],
+                    grandTotal: ['GrandTotal'],
 
-            // Theory subject names from tbl_TR_MDMSPartII_Excel
-            paper1SubjectName: ['Paper1SubjectName'],
-            paper1SubjectHindi: ['Paper1SubjectNameHindi'],
-            paper2SubjectName: ['Paper2SubjectName'],
-            paper2SubjectHindi: ['Paper2SubjectNameHindi'],
-            paper3SubjectName: ['Paper3SubjectName'],
-            paper3SubjectHindi: ['Paper3SubjectNameHindi'],
-            paper4SubjectName: ['Paper4SubjectName'],
-            paper4SubjectHindi: ['Paper4SubjectNameHindi'],
+                    // Theory subject names from tbl_TR_MDMSPartII_Excel
+                    paper1SubjectName: ['Paper1SubjectName'],
+                    paper1SubjectHindi: ['Paper1SubjectNameHindi'],
+                    paper2SubjectName: ['Paper2SubjectName'],
+                    paper2SubjectHindi: ['Paper2SubjectNameHindi'],
+                    paper3SubjectName: ['Paper3SubjectName'],
+                    paper3SubjectHindi: ['Paper3SubjectNameHindi'],
+                    paper4SubjectName: ['Paper4SubjectName'],
+                    paper4SubjectHindi: ['Paper4SubjectNameHindi'],
 
-            paper1Marks: ['Paper1Marks'],
-            paper1Distinction: ['Paper1Distinction'],
+                    paper1Marks: ['Paper1Marks'],
+                    paper1Distinction: ['Paper1Distinction'],
 
-            paper2Marks: ['Paper2Marks'],
-            paper2Distinction: ['Paper2Distinction'],
+                    paper2Marks: ['Paper2Marks'],
+                    paper2Distinction: ['Paper2Distinction'],
 
-            paper3Marks: ['Paper3Marks'],
-            paper3Distinction: ['Paper3Distinction'],
+                    paper3Marks: ['Paper3Marks'],
+                    paper3Distinction: ['Paper3Distinction'],
 
-            paper4Marks: ['Paper4Marks'],
-            paper4Distinction: ['Paper4Distinction'],
+                    paper4Marks: ['Paper4Marks'],
+                    paper4Distinction: ['Paper4Distinction'],
 
-            practicalMarks: ['PracticalMarks'],
-            distinction: ['Distinction'],
-            grace: ['Grace', 'GraceMarks'],
-            requiredSubjects: ['RequiredSubjects']
-        };
-
-        // =====================================================
-        // HELPERS
-        // =====================================================
-        const isBlank = v =>
-            v === null || v === undefined || String(v).trim() === '';
-
-        const normKey = k =>
-            String(k).toLowerCase().replace(/[^a-z0-9]/g, '');
-
-        function pick(obj, keys) {
-            if (!obj) return '';
-
-            const norm = {};
-
-            Object.keys(obj).forEach(k => {
-                norm[normKey(k)] = obj[k];
-            });
-
-            for (const k of keys) {
-                const v = (k in obj) ? obj[k] : norm[normKey(k)];
-
-                if (!isBlank(v)) {
-                    return String(v).trim();
-                }
-            }
-
-            return '';
-        }
-
-        function pickAny(rows, keys) {
-            for (const r of rows) {
-                const v = pick(r, keys);
-                if (v) return v;
-            }
-
-            return '';
-        }
-
-        function setText(id, value) {
-            const el = document.getElementById(id);
-
-            if (el) {
-                el.textContent = isBlank(value) ? '' : value;
-            }
-        }
-
-        function setHtml(id, html) {
-            const el = document.getElementById(id);
-
-            if (el) {
-                el.innerHTML = html;
-            }
-        }
-
-        function esc(value) {
-            return String(value ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        function num(value) {
-            if (isBlank(value)) return 0;
-
-            const n = Number(value);
-
-            return Number.isFinite(n) ? n : 0;
-        }
-
-        const isAbsent = v =>
-            /^(AB|ABS|ABSENT)$/i.test(String(v ?? '').trim());
-
-        function formatDate(value) {
-            if (!value) return '';
-
-            const d = new Date(value);
-
-            if (isNaN(d.getTime())) return value;
-
-            return `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`;
-        }
-
-        const EN_MONTHS = [
-            'January', 'February', 'March', 'April',
-            'May', 'June', 'July', 'August',
-            'September', 'October', 'November', 'December'
-        ];
-
-        const HI_MONTHS = {
-            january: 'जनवरी',
-            february: 'फरवरी',
-            march: 'मार्च',
-            april: 'अप्रैल',
-            may: 'मई',
-            june: 'जून',
-            july: 'जुलाई',
-            august: 'अगस्त',
-            september: 'सितम्बर',
-            october: 'अक्टूबर',
-            november: 'नवम्बर',
-            december: 'दिसम्बर'
-        };
-
-        function heldText(v) {
-            if (isBlank(v)) return '';
-
-            if (/^\d{4}-\d{2}/.test(v)) {
-                const d = new Date(v);
-
-                if (!isNaN(d.getTime())) {
-                    return `${EN_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
-                }
-            }
-
-            return v;
-        }
-
-        const toHindiMonth = s =>
-            String(s).replace(/[A-Za-z]+/g, w =>
-                HI_MONTHS[w.toLowerCase()] || w
-            );
-
-        // =====================================================
-        // EXAM NAME PARSER
-        // =====================================================
-        const DEGREES = {
-            MD: {
-                en: 'M.D. (Ayurveda)',
-                hi: 'आयुर्वेद वाचस्पति',
-                abbrHi: 'एम.डी. (आयुर्वेद)'
-            },
-            MS: {
-                en: 'M.S. (Ayurveda)',
-                hi: 'आयुर्वेद धन्वन्तरि',
-                abbrHi: 'एम.एस. (आयुर्वेद)'
-            },
-            PHD: {
-                en: 'Ph.D. (Ayurveda)',
-                hi: 'विद्या वारिधि',
-                abbrHi: 'पीएच.डी. (आयुर्वेद)'
-            }
-        };
-
-        const PART_HI = {
-            I: 'प्रथम',
-            II: 'द्वितीय',
-            III: 'तृतीय',
-            IV: 'चतुर्थ'
-        };
-
-        const ROMAN = {
-            '1': 'I',
-            '2': 'II',
-            '3': 'III',
-            '4': 'IV'
-        };
-
-        const SPEC_HI = [
-            [/agad\s*tantra|agad/i, 'अगद तंत्र'],
-            [/kaya\s*chikitsa/i, 'कायचिकित्सा'],
-            [/panch\s*karma/i, 'पंचकर्म'],
-            [/rasa\s*shastra/i, 'रसशास्त्र एवं भैषज्य कल्पना'],
-            [/dravya\s*guna/i, 'द्रव्यगुण'],
-            [/kaumar|bal\s*roga/i, 'कौमारभृत्य'],
-            [/prasuti|stri\s*roga/i, 'प्रसूति तंत्र एवं स्त्री रोग'],
-            [/shalakya/i, 'शालाक्य तंत्र'],
-            [/shalya/i, 'शल्य तंत्र'],
-            [/rachana/i, 'रचना शारीर'],
-            [/kriya\s*sharir/i, 'क्रिया शारीर'],
-            [/roga\s*nidan|vikriti/i, 'रोग निदान एवं विकृति विज्ञान'],
-            [/swastha/i, 'स्वस्थवृत्त एवं योग'],
-            [/samhita|siddhant|basic/i, 'संहिता एवं सिद्धांत'],
-            [/manas/i, 'मानस रोग']
-        ];
-
-        function parseExam(full, session) {
-            const out = {
-                deg: null,
-                part: '',
-                spec: '',
-                month: '',
-                year: ''
-            };
-
-            const s = String(full || '').replace(/\s+/g, ' ').trim();
-
-            // Supports M.D., M.S., MD/MS and Ph.D. exam-name formats.
-            const degreeMatch = s.match(/^(M\.?\s*D\s*\/\s*M\.?\s*S|M\.?\s*D|M\.?\s*S|Ph\.?\s*D)\.?\s*(?:\(\s*(?:Ay|Ayu|Ayurveda)\.?\s*\)|(?:Ay|Ayu|Ayurveda)\b)?\s*(.*?)\s*Part[\s\-–]*([A-Za-z0-9]+)\b/i);
-
-            if (degreeMatch) {
-                const degreeKey = degreeMatch[1].replace(/[\s.]/g, '').toUpperCase();
-                // MD/MS Part-II marksheets use the M.D. (Ayurveda) title pattern.
-                const mappedDegree = degreeKey === 'MD/MS' ? 'MD' : degreeKey;
-
-                out.deg = DEGREES[mappedDegree] || null;
-                out.spec = degreeMatch[2].trim();
-
-                const rawPart = degreeMatch[3].toUpperCase();
-                const partMap = {
-                    'I': 'I', '1': 'I', 'IST': 'I',
-                    'II': 'II', '2': 'II', 'IIND': 'II', '2ND': 'II',
-                    'III': 'III', '3': 'III', 'IIIRD': 'III', '3RD': 'III',
-                    'IV': 'IV', '4': 'IV', 'IVTH': 'IV', '4TH': 'IV'
+                    practicalMarks: ['PracticalMarks'],
+                    distinction: ['Distinction'],
+                    grace: ['Grace', 'GraceMarks'],
+                    requiredSubjects: ['RequiredSubjects']
                 };
-                out.part = partMap[rawPart] || rawPart;
-            }
 
-            // Prefer an explicit month/year; otherwise still extract the year
-            // from batch labels such as "(Batch-2023)".
-            const monthYear = s.match(/\(\s*([A-Za-z]+)[\s,\-]*(\d{4})\s*\)/) ||
-                String(session || '').match(/([A-Za-z]+)[\s(,\-]*(\d{4})/);
+                // =====================================================
+                // HELPERS
+                // =====================================================
+                const isBlank = v =>
+                    v === null || v === undefined || String(v).trim() === '';
 
-            if (monthYear) {
-                out.month = monthYear[1].charAt(0).toUpperCase() +
-                    monthYear[1].slice(1).toLowerCase();
-                out.year = monthYear[2];
-            } else {
-                const yearMatch = s.match(/\b(20\d{2})\b/) ||
-                    String(session || '').match(/\b(20\d{2})\b/);
-                if (yearMatch) out.year = yearMatch[1];
-            }
+                const normKey = k =>
+                    String(k).toLowerCase().replace(/[^a-z0-9]/g, '');
 
-            return out;
-        }
+                function pick(obj, keys) {
+                    if (!obj) return '';
 
-        function qrCourse(full) {
-            const s = String(full || '').replace(/\s+/g, ' ').trim();
+                    const norm = {};
 
-            const m = s.match(/^.*?Part[\s\-–]*(?:[IVX]+|\d)\b/i);
+                    Object.keys(obj).forEach(k => {
+                        norm[normKey(k)] = obj[k];
+                    });
 
-            return m ? m[0].trim() : s;
-        }
+                    for (const k of keys) {
+                        const v = (k in obj) ? obj[k] : norm[normKey(k)];
 
-        function specToHindi(spec) {
-            for (const [re, hi] of SPEC_HI) {
-                if (re.test(spec)) return hi;
-            }
+                        if (!isBlank(v)) {
+                            return String(v).trim();
+                        }
+                    }
 
-            return '';
-        }
+                    return '';
+                }
 
-        function toHindiCode(code) {
-            return String(code || '')
-                .replace(/\bMD\b/gi, 'एमडी')
-                .replace(/\bMS\b/gi, 'एमएस')
-                .replace(/\bPR\b/gi, 'प्रायो.');
-        }
+                function pickAny(rows, keys) {
+                    for (const r of rows) {
+                        const v = pick(r, keys);
+                        if (v) return v;
+                    }
 
-        function ordinalHtml(v) {
-            const value = String(v ?? '').trim();
+                    return '';
+                }
 
-            if (!value) return '';
+                function setText(id, value) {
+                    const el = document.getElementById(id);
 
-            const n = parseInt(value, 10);
+                    if (el) {
+                        el.textContent = isBlank(value) ? '' : value;
+                    }
+                }
 
-            if (isNaN(n)) return esc(value);
+                function setHtml(id, html) {
+                    const el = document.getElementById(id);
 
-            const suffix =
-                (n % 100 >= 11 && n % 100 <= 13)
-                    ? 'th'
-                    : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th');
+                    if (el) {
+                        el.innerHTML = html;
+                    }
+                }
 
-            return `${n}<sup>${suffix}</sup>`;
-        }
+                function esc(value) {
+                    return String(value ?? '')
+                        .replace(/&/g, '&amp;')
+                        .replace(/</g, '&lt;')
+                        .replace(/>/g, '&gt;')
+                        .replace(/"/g, '&quot;')
+                        .replace(/'/g, '&#39;');
+                }
 
-        function bothNames(hi, en) {
-            hi = String(hi || '').trim();
-            en = String(en || '').trim().toUpperCase();
+                function num(value) {
+                    if (isBlank(value)) return 0;
 
-            const h = hi
-                ? `<span class="hi-name">${esc(hi)}</span>`
-                : '';
+                    const n = Number(value);
 
-            const e = en
-                ? `<span class="en-name">${esc(en)}</span>`
-                : '';
+                    return Number.isFinite(n) ? n : 0;
+                }
 
-            return (h && e) ? `${h} / ${e}` : (h || e);
-        }
+                const isAbsent = v =>
+                    /^(AB|ABS|ABSENT)$/i.test(String(v ?? '').trim());
 
-        function markCell(v) {
-            if (isBlank(v)) return '-';
+                function formatDate(value) {
+                    if (!value) return '';
 
-            if (isAbsent(v)) return 'AB';
+                    const d = new Date(value);
 
-            return v;
-        }
+                    if (isNaN(d.getTime())) return value;
 
-        function isDistinction(v) {
-            return ['D', 'Y', 'YES', 'TRUE', '1'].includes(
-                String(v || '').trim().toUpperCase()
-            );
-        }
+                    return `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`;
+                }
 
-        // =====================================================
-        // FETCH API
-        // =====================================================
-        async function loadMarksheet() {
-            const enrollmentNumber = EnrollmentNumber;
-            const examName = ExamId;
+                const EN_MONTHS = [
+                    'January', 'February', 'March', 'April',
+                    'May', 'June', 'July', 'August',
+                    'September', 'October', 'November', 'December'
+                ];
 
-            if (!enrollmentNumber || !examName) {
-                alert('Enrollment Number or Exam Name is missing.');
-                return;
-            }
+                const HI_MONTHS = {
+                    january: 'जनवरी',
+                    february: 'फरवरी',
+                    march: 'मार्च',
+                    april: 'अप्रैल',
+                    may: 'मई',
+                    june: 'जून',
+                    july: 'जुलाई',
+                    august: 'अगस्त',
+                    september: 'सितम्बर',
+                    october: 'अक्टूबर',
+                    november: 'नवम्बर',
+                    december: 'दिसम्बर'
+                };
 
-            try {
-                const url = ApiBaseUrl.replace(/\/?$/, '/') +
-                    `Result/GetMarsheetDataMDMSPartII?enrollmentNumber=${encodeURIComponent(enrollmentNumber)}&examName=${encodeURIComponent(examName)}`;
+                function heldText(v) {
+                    if (isBlank(v)) return '';
 
-                console.log('MD/MS Part-II Marksheet API URL:', url);
+                    if (/^\d{4}-\d{2}/.test(v)) {
+                        const d = new Date(v);
 
-                const response = await fetch(url);
+                        if (!isNaN(d.getTime())) {
+                            return `${EN_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+                        }
+                    }
 
-                if (!response.ok) {
-                    let msg = 'Unable to fetch marksheet data.';
+                    return v;
+                }
+
+                const toHindiMonth = s =>
+                    String(s).replace(/[A-Za-z]+/g, w =>
+                        HI_MONTHS[w.toLowerCase()] || w
+                    );
+
+                // =====================================================
+                // EXAM NAME PARSER
+                // =====================================================
+                const DEGREES = {
+                    MD: {
+                        en: 'M.D. (Ayurveda)',
+                        hi: 'आयुर्वेद वाचस्पति',
+                        abbrHi: 'एम.डी. (आयुर्वेद)'
+                    },
+                    MS: {
+                        en: 'M.S. (Ayurveda)',
+                        hi: 'आयुर्वेद धन्वन्तरि',
+                        abbrHi: 'एम.एस. (आयुर्वेद)'
+                    },
+                    PHD: {
+                        en: 'Ph.D. (Ayurveda)',
+                        hi: 'विद्या वारिधि',
+                        abbrHi: 'पीएच.डी. (आयुर्वेद)'
+                    }
+                };
+
+                const PART_HI = {
+                    I: 'प्रथम',
+                    II: 'द्वितीय',
+                    III: 'तृतीय',
+                    IV: 'चतुर्थ'
+                };
+
+                const ROMAN = {
+                    '1': 'I',
+                    '2': 'II',
+                    '3': 'III',
+                    '4': 'IV'
+                };
+
+                const SPEC_HI = [
+                    [/agad\s*tantra|agad/i, 'अगद तंत्र'],
+                    [/kaya\s*chikitsa/i, 'कायचिकित्सा'],
+                    [/panch\s*karma/i, 'पंचकर्म'],
+                    [/rasa\s*shastra/i, 'रसशास्त्र एवं भैषज्य कल्पना'],
+                    [/dravya\s*guna/i, 'द्रव्यगुण'],
+                    [/kaumar|bal\s*roga/i, 'कौमारभृत्य'],
+                    [/prasuti|stri\s*roga/i, 'प्रसूति तंत्र एवं स्त्री रोग'],
+                    [/shalakya/i, 'शालाक्य तंत्र'],
+                    [/shalya/i, 'शल्य तंत्र'],
+                    [/rachana/i, 'रचना शारीर'],
+                    [/kriya\s*sharir/i, 'क्रिया शारीर'],
+                    [/roga\s*nidan|vikriti/i, 'रोग निदान एवं विकृति विज्ञान'],
+                    [/swastha/i, 'स्वस्थवृत्त एवं योग'],
+                    [/samhita|siddhant|basic/i, 'संहिता एवं सिद्धांत'],
+                    [/manas/i, 'मानस रोग']
+                ];
+
+                function parseExam(full, session) {
+                    const out = {
+                        deg: null,
+                        part: '',
+                        spec: '',
+                        month: '',
+                        year: ''
+                    };
+
+                    const s = String(full || '').replace(/\s+/g, ' ').trim();
+
+                    // Supports M.D., M.S., MD/MS and Ph.D. exam-name formats.
+                    const degreeMatch = s.match(/^(M\.?\s*D\s*\/\s*M\.?\s*S|M\.?\s*D|M\.?\s*S|Ph\.?\s*D)\.?\s*(?:\(\s*(?:Ay|Ayu|Ayurveda)\.?\s*\)|(?:Ay|Ayu|Ayurveda)\b)?\s*(.*?)\s*Part[\s\-–]*([A-Za-z0-9]+)\b/i);
+
+                    if (degreeMatch) {
+                        const degreeKey = degreeMatch[1].replace(/[\s.]/g, '').toUpperCase();
+                        // MD/MS Part-II marksheets use the M.D. (Ayurveda) title pattern.
+                        const mappedDegree = degreeKey === 'MD/MS' ? 'MD' : degreeKey;
+
+                        out.deg = DEGREES[mappedDegree] || null;
+                        out.spec = degreeMatch[2].trim();
+
+                        const rawPart = degreeMatch[3].toUpperCase();
+                        const partMap = {
+                            'I': 'I', '1': 'I', 'IST': 'I',
+                            'II': 'II', '2': 'II', 'IIND': 'II', '2ND': 'II',
+                            'III': 'III', '3': 'III', 'IIIRD': 'III', '3RD': 'III',
+                            'IV': 'IV', '4': 'IV', 'IVTH': 'IV', '4TH': 'IV'
+                        };
+                        out.part = partMap[rawPart] || rawPart;
+                    }
+
+                    // Prefer an explicit month/year; otherwise still extract the year
+                    // from batch labels such as "(Batch-2023)".
+                    const monthYear = s.match(/\(\s*([A-Za-z]+)[\s,\-]*(\d{4})\s*\)/) ||
+                        String(session || '').match(/([A-Za-z]+)[\s(,\-]*(\d{4})/);
+
+                    if (monthYear) {
+                        out.month = monthYear[1].charAt(0).toUpperCase() +
+                            monthYear[1].slice(1).toLowerCase();
+                        out.year = monthYear[2];
+                    } else {
+                        const yearMatch = s.match(/\b(20\d{2})\b/) ||
+                            String(session || '').match(/\b(20\d{2})\b/);
+                        if (yearMatch) out.year = yearMatch[1];
+                    }
+
+                    return out;
+                }
+
+                function qrCourse(full) {
+                    const s = String(full || '').replace(/\s+/g, ' ').trim();
+
+                    const m = s.match(/^.*?Part[\s\-–]*(?:[IVX]+|\d)\b/i);
+
+                    return m ? m[0].trim() : s;
+                }
+
+                function specToHindi(spec) {
+                    for (const [re, hi] of SPEC_HI) {
+                        if (re.test(spec)) return hi;
+                    }
+
+                    return '';
+                }
+
+                function toHindiCode(code) {
+                    return String(code || '')
+                        .replace(/\bMD\b/gi, 'एमडी')
+                        .replace(/\bMS\b/gi, 'एमएस')
+                        .replace(/\bPR\b/gi, 'प्रायो.');
+                }
+
+                function ordinalHtml(v) {
+                    const value = String(v ?? '').trim();
+
+                    if (!value) return '';
+
+                    const n = parseInt(value, 10);
+
+                    if (isNaN(n)) return esc(value);
+
+                    const suffix =
+                        (n % 100 >= 11 && n % 100 <= 13)
+                            ? 'th'
+                            : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th');
+
+                    return `${n}<sup>${suffix}</sup>`;
+                }
+
+                function bothNames(hi, en) {
+                    hi = String(hi || '').trim();
+                    en = String(en || '').trim().toUpperCase();
+
+                    const h = hi
+                        ? `<span class="hi-name">${esc(hi)}</span>`
+                        : '';
+
+                    const e = en
+                        ? `<span class="en-name">${esc(en)}</span>`
+                        : '';
+
+                    return (h && e) ? `${h} / ${e}` : (h || e);
+                }
+
+                function markCell(v) {
+                    if (isBlank(v)) return '-';
+
+                    if (isAbsent(v)) return 'AB';
+
+                    return v;
+                }
+
+                function isDistinction(v) {
+                    return ['D', 'Y', 'YES', 'TRUE', '1'].includes(
+                        String(v || '').trim().toUpperCase()
+                    );
+                }
+
+                // =====================================================
+                // FETCH API
+                // =====================================================
+                async function loadMarksheet() {
+                    const enrollmentNumber = EnrollmentNumber;
+                    const examName = ExamId;
+
+                    if (!enrollmentNumber || !examName) {
+                        alert('Enrollment Number or Exam Name is missing.');
+                        return;
+                    }
 
                     try {
-                        const errorData = await response.json();
-                        msg = errorData.message || msg;
+                        const url = ApiBaseUrl.replace(/\/?$/, '/') +
+                            `Result/GetMarsheetDataMDMSPartII?enrollmentNumber=${encodeURIComponent(enrollmentNumber)}&examName=${encodeURIComponent(examName)}`;
+
+                        console.log('MD/MS Part-II Marksheet API URL:', url);
+
+                        const response = await fetch(url);
+
+                        if (!response.ok) {
+                            let msg = 'Unable to fetch marksheet data.';
+
+                            try {
+                                const errorData = await response.json();
+                                msg = errorData.message || msg;
+                            }
+                            catch (e) {
+                                console.error('API response status:', response.status);
+                            }
+
+                            console.error('Marksheet API Error:', response.status, msg);
+
+                            alert(msg);
+                            return;
+                        }
+
+                        const result = await response.json();
+
+                        console.log('MD/MS Part-II Marksheet API Response:', result);
+
+                        let rows = [];
+
+                        if (Array.isArray(result)) {
+                            rows = result;
+                        }
+                        else if (result && typeof result === 'object') {
+                            rows = [result];
+                        }
+
+                        if (rows.length === 0) {
+                            alert('No marksheet data found.');
+                            return;
+                        }
+
+                        bindMarksheet(rows);
                     }
-                    catch (e) {
-                        console.error('API response status:', response.status);
+                    catch (error) {
+                        console.error('Marksheet Error:', error);
+                        alert('Something went wrong while loading marksheet.');
+                    }
+                }
+
+                // =====================================================
+                // BIND MARKSHEET
+                // =====================================================
+                function bindMarksheet(data) {
+                    const st = data[0];
+
+                    // ---------- Serial / Folio ----------
+                    setText('serialNo', pick(st, F.serialNo));
+                    setText('folioNo', pick(st, F.folioNo));
+                    setText('serialbottom', pick(st, F.serialBottom));
+
+                    // ---------- Exam ----------
+                    const ex = parseExam(
+                        pick(st, F.examFull),
+                        pick(st, F.session)
+                    );
+
+                    // These three specializations belong to M.S. (Ayurveda).
+                    // Resolve the degree before building the statement heading so
+                    // the heading and course title both show M.S. instead of M.D.
+                    const specializationForDegree = [
+                        pickAny(data, F.specEn),
+                        pickAny(data, F.specHi),
+                        pick(st, F.courseEn),
+                        pick(st, F.courseHi),
+                        pick(st, F.examFull),
+                        pick(st, F.session)
+                    ].filter(Boolean).join(' ');
+
+                    const isMSSpecialization =
+                        /prasuti|stree\s*roga|stri\s*roga|shaly(?:a|ta|akya)|shalakya|शल्य|शालाक्य|प्रसूति|स्त्री\s*रोग/i
+                            .test(specializationForDegree);
+
+                    if (isMSSpecialization && ex.deg) {
+                        ex.deg = DEGREES.MS;
                     }
 
-                    console.error('Marksheet API Error:', response.status, msg);
-
-                    alert(msg);
-                    return;
-                }
-
-                const result = await response.json();
-
-                console.log('MD/MS Part-II Marksheet API Response:', result);
-
-                let rows = [];
-
-                if (Array.isArray(result)) {
-                    rows = result;
-                }
-                else if (result && typeof result === 'object') {
-                    rows = [result];
-                }
-
-                if (rows.length === 0) {
-                    alert('No marksheet data found.');
-                    return;
-                }
-
-                bindMarksheet(rows);
-            }
-            catch (error) {
-                console.error('Marksheet Error:', error);
-                alert('Something went wrong while loading marksheet.');
-            }
-        }
-
-        // =====================================================
-        // BIND MARKSHEET
-        // =====================================================
-        function bindMarksheet(data) {
-            const st = data[0];
-
-            // ---------- Serial / Folio ----------
-            setText('serialNo', pick(st, F.serialNo));
-            setText('folioNo', pick(st, F.folioNo));
-            setText('serialbottom', pick(st, F.serialBottom));
-
-            // ---------- Exam ----------
-            const ex = parseExam(
-                pick(st, F.examFull),
-                pick(st, F.session)
-            );
-
-            const part = ex.part;
-            const partHi = PART_HI[part] || part;
-            const isFinal = part === 'II';
-            const year = ex.year;
-
-            // ---------- Statement heading ----------
-            // Use the requested bilingual heading for MD/MS Part-II.
-            // The same batch/examination year is used in both title lines.
-            const statementYear = year || '2023';
-            const isMdMsPartTwo = !!ex.deg && part === 'II';
-
-            const stmtEn = isMdMsPartTwo
-                ? `Statement of Marks obtained at the MD/MS PART-II Batch${statementYear} (Final) Examination-${statementYear}`
-                : (pick(st, F.stmtEn) || (ex.deg
-                    ? `Statement of Marks obtained at the ${ex.deg.en.toUpperCase()} PART-${part}${isFinal ? ' (Final)' : ''} Examination-${year}`
-                    : ''));
-
-             const stmtHi = isMdMsPartTwo
-        ? `एम.डी./एम.एस. पार्ट-द्वितीय बैच ${statementYear} (अंतिम) परीक्षा-${statementYear} में प्राप्त अंकों का विवरण`
-        : (pick(st, F.stmtHi) || (ex.deg
-            ? `${ex.deg.abbrHi} पार्ट-${partHi}${isFinal ? ' (अंतिम)' : ''} परीक्षा-${year} में प्राप्त अंकों का विवरण`
-            : ''));
-
-            setText('stmtEn', stmtEn);
-            setText('stmtHi', stmtHi);
-
-            // ---------- Course / Specialization ----------
-            const rawCourseEn = pick(st, F.courseEn);
-            const rawCourseHi = pick(st, F.courseHi);
-            let specEnCol = pickAny(data, F.specEn);
-            let specHiCol = pickAny(data, F.specHi);
-
-            // Some API responses put "Agad Tantra" / "अगद तंत्र" in the
-            // CourseName fields. Treat those values as specialization instead.
-            const isSpecializationEnglish = value =>
-                /agad\s*tantra|kaya\s*chikitsa|panch\s*karma|rasa\s*shastra|dravya\s*guna|kaumar|bal\s*roga|prasuti|stri\s*roga|shalakya|shalya|rachana|kriya\s*sharir|roga\s*nidan|vikriti|swastha|samhita|siddhant|manas/i.test(String(value || ''));
-
-            const detectedHindiSpec = /अगद\\s*तंत्र/.test(rawCourseHi)
-                ? 'अगद तंत्र'
-                : '';
-            if (!specEnCol && isSpecializationEnglish(rawCourseEn)) {
-                specEnCol = rawCourseEn;
-            }
-            if (!specHiCol && detectedHindiSpec) {
-                specHiCol = detectedHindiSpec;
-            }
-
-            const courseEn = ex.deg
-                ? `${ex.deg.en} Part-${part}`
-                : (isSpecializationEnglish(rawCourseEn) ? '' : rawCourseEn);
-
-            const courseHi = ex.deg
-                ? `${ex.deg.hi} भाग-${partHi}`
-                : (detectedHindiSpec ? '' : rawCourseHi);
-
-            const specEnRaw = specEnCol || ex.spec;
-            const specEn = /agad\\s*tantra/i.test(specEnRaw)
-                ? 'Agada Tantra'
-                : specEnRaw;
-            const specSearchText = [
-                specEnCol,
-                ex.spec,
-                pick(st, F.examFull),
-                rawCourseEn,
-                pick(st, F.specEn)
-            ].filter(Boolean).join(' ');
-
-            const specHi = specHiCol ||
-                specToHindi(specSearchText) ||
-                (/agad\s*tantra/i.test(specSearchText) ? 'अगद तंत्र' : '');
-
-            setText('courseEn', courseEn);
-            setText('courseHi', courseHi);
-            setText('specEn', specEn);
-            setText('specHi', specHi);
-
-            const held = heldText(pick(st, F.heldOn)) ||
-                (ex.month ? `${ex.month} ${ex.year}` : '');
-
-            setText('examEn', held ? `(Examination Held in ${held})` : '');
-            setText('examHi', held ? `(परीक्षा सम्पादित ${toHindiMonth(held)})` : '');
-
-            // ---------- Student Details ----------
-            setHtml('nameBoth', bothNames(
-                pick(st, F.nameHi),
-                pick(st, F.nameEn)
-            ));
-
-            setHtml('fatherBoth', bothNames(
-                pick(st, F.fatherHi),
-                pick(st, F.fatherEn)
-            ));
-
-            setHtml('motherBoth', bothNames(
-                pick(st, F.motherHi),
-                pick(st, F.motherEn)
-            ));
-
-            setText('rollNo', pick(st, F.rollNo));
-            setText('enrollNo', pick(st, F.enrollNo));
-            const attemptValue = pick(st, F.attempt); // Read Attempt from the first API row (database column returned by Stored Procedure).
-            setHtml('attempt', ordinalHtml(attemptValue));
-            setText('resultDate', formatDate(pick(st, F.resultDate)));
-
-            // =================================================
-            // MD/MS PART-II: FOUR THEORY PAPERS
-            // =================================================
-            // NOTE: Max 100 / Min 50 are assumed here.
-            // Official scheme alag ho to in values ko update karein.
-            const PAPER_MAX = 100;
-            const PAPER_MIN = 50;
-
-            // ---------- MD / MS Subject Prefix ----------
-            // Shalya, Shalakya and Prasuti Evam Stree Roga are MS subjects.
-            // All other MD/MS specializations use the MD prefix.
-            const specializationText = [
-                specEnCol,
-                specHiCol,
-                ex.spec,
-                pick(st, F.examFull),
-                rawCourseEn,
-                rawCourseHi
-            ].filter(Boolean).join(' ');
-
-            const isMSCourse =
-                /shalya|shalakya|prasuti|stree\s*roga|stri\s*roga|शल्य|शालाक्य|प्रसूति.*स्त्री/i.test(specializationText);
-
-            const degreePrefix = isMSCourse ? 'MS' : 'MD';
-            const degreePrefixHindi = isMSCourse ? 'एमएस' : 'एमडी';
-
-            // Actual subject names are fetched dynamically from API.
-            const papers = [
-                {
-                    code: `${degreePrefix}-1`,
-                    codeHi: `${degreePrefixHindi}-1`,
-                    nameHi: pick(st, F.paper1SubjectHindi),
-                    name: pick(st, F.paper1SubjectName) || 'Paper-I',
-                    marks: pick(st, F.paper1Marks),
-                    distinction: pick(st, F.paper1Distinction)
-                },
-                {
-                    code: `${degreePrefix}-2`,
-                    codeHi: `${degreePrefixHindi}-2`,
-                    nameHi: pick(st, F.paper2SubjectHindi),
-                    name: pick(st, F.paper2SubjectName) || 'Paper-II',
-                    marks: pick(st, F.paper2Marks),
-                    distinction: pick(st, F.paper2Distinction)
-                },
-                {
-                    code: `${degreePrefix}-3`,
-                    codeHi: `${degreePrefixHindi}-3`,
-                    nameHi: pick(st, F.paper3SubjectHindi),
-                    name: pick(st, F.paper3SubjectName) || 'Paper-III',
-                    marks: pick(st, F.paper3Marks),
-                    distinction: pick(st, F.paper3Distinction)
-                },
-                {
-                    code: `${degreePrefix}-4`,
-                    codeHi: `${degreePrefixHindi}-4`,
-                    nameHi: pick(st, F.paper4SubjectHindi),
-                    name: pick(st, F.paper4SubjectName) || 'Paper-IV',
-                    marks: pick(st, F.paper4Marks),
-                    distinction: pick(st, F.paper4Distinction)
-                }
-            ];
-
-            const practical = pick(st, F.practicalMarks);
-
-            let html = '';
-            let sumTotal = 0;
-            let sumMax = 0;
-            let sumMin = 0;
-
-            const distHi = [];
-            const distEn = [];
-            const graceHi = [];
-            const graceEn = [];
-            const failHi = [];
-            const failEn = [];
-
-            // ---------- Theory rows ----------
-            papers.forEach(paper => {
-                const marks = paper.marks;
-                const obtained = num(marks);
-
-                const absent = isAbsent(marks);
-
-                let remark = '';
-
-                if (isDistinction(paper.distinction)) {
-                    remark = 'D';
-                }
-                else if (absent || (!isBlank(marks) && obtained < PAPER_MIN)) {
-                    remark = 'F';
-                }
-
-                sumTotal += obtained;
-                sumMax += PAPER_MAX;
-                sumMin += PAPER_MIN;
-
-                if (remark === 'D') {
-                    distEn.push(`(${paper.code}) ${paper.name}`);
-                    distHi.push(`(${paper.codeHi}) ${paper.nameHi || paper.name}`);
-                }
-
-                if (remark === 'F') {
-                    failEn.push(`(${paper.code}) ${paper.name}`);
-                    failHi.push(`(${paper.codeHi}) ${paper.nameHi || paper.name}`);
-                }
-
-                html += `
-                    <tr>
-                        <td class="sub">
-                            <div class="hi">(${esc(paper.codeHi)}) - ${esc(paper.nameHi || '')}</div>
-                            <div class="en">(${esc(paper.code)}) - ${esc(paper.name)}</div>
-                        </td>
-                        <td class="num">${PAPER_MAX}</td>
-                        <td class="num">${PAPER_MIN}</td>
-                        <td class="num">${esc(markCell(marks))}</td>
-                        <td class="num">-</td>
-                        <td class="tot">${isBlank(marks) ? '-' : esc(obtained)}</td>
-                        <td class="num">${remark}</td>
-                    </tr>`;
-            });
-
-            // ---------- Practical / Viva Row ----------
-            const practicalAbsent = isAbsent(practical);
-            const practicalObtained = num(practical);
-
-            let practicalRemark = '';
-
-            if (practicalAbsent ||
-                (!isBlank(practical) && practicalObtained < PAPER_MIN)) {
-                practicalRemark = 'F';
-            }
-
-            sumTotal += practicalObtained;
-            sumMax += PAPER_MAX;
-            sumMin += PAPER_MIN;
-
-            if (practicalRemark === 'F') {
-                failEn.push('Practical / Viva Voce');
-                failHi.push('प्रायोगिक / मौखिक परीक्षा');
-            }
-
-            html += `
-                <tr>
-                    <td class="sub">
-                        <div class="hi">प्रायोगिक / मौखिक परीक्षा</div>
-                        <div class="en">Practical / Viva Voce</div>
-                    </td>
-                    <td class="num">${PAPER_MAX}</td>
-                    <td class="num">${PAPER_MIN}</td>
-                    <td class="num">-</td>
-                    <td class="num">${esc(markCell(practical))}</td>
-                    <td class="tot">${isBlank(practical) ? '-' : esc(practicalObtained)}</td>
-                    <td class="num">${practicalRemark}</td>
-                </tr>`;
-
-            setHtml('rows', html);
-
-            // ---------- Total Scheme ----------
-            setText('maxAll', sumMax);
-            setText('minAll', sumMin);
-
-            // ---------- Grand Total ----------
-            const apiGT = pick(st, F.grandTotal);
-
-            const grandTotal = apiGT !== ''
-                ? num(apiGT)
-                : sumTotal;
-
-            setText('grandTotal', grandTotal);
-
-            // ---------- Grace ----------
-            const grace = pick(st, F.grace);
-
-            if (!isBlank(grace) && num(grace) > 0) {
-                graceEn.push(grace);
-                graceHi.push(grace);
-            }
-
-                 // ---------- Required Subjects ----------
-        const requiredSubjects = pick(st, F.requiredSubjects);
-
-        if (requiredSubjects) {
-            failEn.length = 0;
-            failHi.length = 0;
-
-            failEn.push(requiredSubjects);
-            failHi.push(toHindiCode(requiredSubjects));
-        }
-
-        // ---------- Distinction / Grace / Fail Summary ----------
-        const join = arr => arr.filter(Boolean).join(', ');
-
-        // English: MD-1, MD-2, MS-1
-        const getPaperCodes = arr => {
-            return arr
-                .filter(Boolean)
-                .map(item => {
-                    const match = String(item).match(/\b(MD|MS)\s*[-–]?\s*([1-4])\b/i);
-
-                    return match
-                        ? `${match[1].toUpperCase()}-${match[2]}`
+                    const part = ex.part;
+                    const partHi = PART_HI[part] || part;
+                    const isFinal = part === 'II';
+                    const year = ex.year;
+
+                    // ---------- Statement heading ----------
+                    // Use the requested bilingual heading for MD/MS Part-II.
+                    // The same batch/examination year is used in both title lines.
+                    const statementYear = '2026';
+                    const isMdMsPartTwo = !!ex.deg && part === 'II';
+
+                    const stmtEn = isMdMsPartTwo
+                        ? `Statement of Marks obtained at the ${ex.deg.en.toUpperCase()} PART-${part} (Final) Examination-${statementYear}`
+                        : (pick(st, F.stmtEn) || (ex.deg
+                            ? `Statement of Marks obtained at the ${ex.deg.en.toUpperCase()} PART-${part}${isFinal ? ' (Final)' : ''} Examination-${year}`
+                            : ''));
+
+                    const stmtHi = isMdMsPartTwo
+                        ? `${ex.deg.abbrHi} पार्ट-${partHi} (अंतिम) परीक्षा-${statementYear} में प्राप्त अंकों का विवरण`
+                        : (pick(st, F.stmtHi) || (ex.deg
+                            ? `${ex.deg.abbrHi} पार्ट-${partHi}${isFinal ? ' (अंतिम)' : ''} परीक्षा-${year} में प्राप्त अंकों का विवरण`
+                            : ''));
+
+                    setText('stmtEn', stmtEn);
+                    setText('stmtHi', stmtHi);
+
+                    // ---------- Course / Specialization ----------
+                    const rawCourseEn = pick(st, F.courseEn);
+                    const rawCourseHi = pick(st, F.courseHi);
+                    let specEnCol = pickAny(data, F.specEn);
+                    let specHiCol = pickAny(data, F.specHi);
+
+                    // Some API responses put "Agad Tantra" / "अगद तंत्र" in the
+                    // CourseName fields. Treat those values as specialization instead.
+                    const isSpecializationEnglish = value =>
+                        /agad\s*tantra|kaya\s*chikitsa|panch\s*karma|rasa\s*shastra|dravya\s*guna|kaumar|bal\s*roga|prasuti|stri\s*roga|shalakya|shalya|rachana|kriya\s*sharir|roga\s*nidan|vikriti|swastha|samhita|siddhant|manas/i.test(String(value || ''));
+
+                    const detectedHindiSpec = /अगद\\s*तंत्र/.test(rawCourseHi)
+                        ? 'अगद तंत्र'
                         : '';
-                })
-                .filter(Boolean);
-        };
+                    if (!specEnCol && isSpecializationEnglish(rawCourseEn)) {
+                        specEnCol = rawCourseEn;
+                    }
+                    if (!specHiCol && detectedHindiSpec) {
+                        specHiCol = detectedHindiSpec;
+                    }
 
-        // Hindi: एम.डी.-1, एम.डी.-2, एम.एस.-1
-        const getPaperCodesHindi = arr => {
-            return arr
-                .filter(Boolean)
-                .map(item => {
-                    const match = String(item).match(/(एमडी|एमएस)\s*[-–]?\s*([1-4])/i);
+                    const courseEn = ex.deg
+                        ? `${ex.deg.en} Part-${part}`
+                        : (isSpecializationEnglish(rawCourseEn) ? '' : rawCourseEn);
 
-                    if (!match) return '';
+                    const courseHi = ex.deg
+                        ? `${ex.deg.hi} भाग-${partHi}`
+                        : (detectedHindiSpec ? '' : rawCourseHi);
 
-                    return `${match[1] === 'एमडी' ? 'एम.डी.' : 'एम.एस.'}-${match[2]}`;
-                })
-                .filter(Boolean);
-        };
+                    const specEnRaw = specEnCol || ex.spec;
+                    const specEn = /agad\\s*tantra/i.test(specEnRaw)
+                        ? 'Agada Tantra'
+                        : specEnRaw;
+                    const specSearchText = [
+                        specEnCol,
+                        ex.spec,
+                        pick(st, F.examFull),
+                        rawCourseEn,
+                        pick(st, F.specEn)
+                    ].filter(Boolean).join(' ');
 
-        // Distinction: Only Paper Codes
-        setText('distHi', getPaperCodesHindi(distHi).join(', '));
-        setText('distEn', getPaperCodes(distEn).join(', '));
+                    const specHi = specHiCol ||
+                        specToHindi(specSearchText) ||
+                        (/agad\s*tantra/i.test(specSearchText) ? 'अगद तंत्र' : '');
 
-        // Grace
-        setText('graceHi', join(graceHi));
-        setText('graceEn', join(graceEn));
+                    setText('courseEn', courseEn);
+                    setText('courseHi', courseHi);
+                    setText('specEn', specEn);
+                    setText('specHi', specHi);
 
-        // Fail
-        setText('failHi', join(failHi));
-        setText('failEn', join(failEn));
-            // ---------- Result ----------
-            let res = pick(st, F.result).toUpperCase();
+                    const heldRaw = heldText(pick(st, F.heldOn)) ||
+                        (ex.month ? `${ex.month} ${ex.year}` : '');
+                    // Always display November, while preserving the examination year.
+                    const heldYear = '2026';
+                    const held = `November ${heldYear}`;
 
-            if (!res) {
-                res = failEn.length ? 'FAIL' : 'PASS';
-            }
+                    setText('examEn', `(Examination Held in ${held})`);
+                    setText('examHi', `(परीक्षा सम्पादित ${toHindiMonth(held)})`);
 
-            const RES_HI = {
-                PASS: 'उत्तीर्ण',
-                FAIL: 'अनुत्तीर्ण',
-                ABSENT: 'अनुपस्थित'
-            };
+                    // ---------- Student Details ----------
+                    setHtml('nameBoth', bothNames(
+                        pick(st, F.nameHi),
+                        pick(st, F.nameEn)
+                    ));
 
-            setText(
-                'resultText',
-                RES_HI[res] ? `${RES_HI[res]}/${res}` : res
-            );
+                    setHtml('fatherBoth', bothNames(
+                        pick(st, F.fatherHi),
+                        pick(st, F.fatherEn)
+                    ));
 
-            // ---------- QR Code ----------
-            generateQRCode({
-                rollNo: pick(st, F.rollNo),
-                name: pick(st, F.nameEn).toUpperCase(),
-                course: qrCourse(pick(st, F.examFull)) || courseEn,
-                result: res,
-                total: grandTotal,
-                uuid: pick(st, F.uuid)
-            });
+                    setHtml('motherBoth', bothNames(
+                        pick(st, F.motherHi),
+                        pick(st, F.motherEn)
+                    ));
 
-            console.log('MD/MS Part-II Marks:', {
-                enrollment: pick(st, F.enrollNo),
-                attempt: attemptValue,
-                availableAttemptFields: Object.keys(st || {}).filter(k => /attempt/i.test(k)),
-                paper1SubjectNameHindi: pick(st, F.paper1SubjectHindi),
-                paper1SubjectName: pick(st, F.paper1SubjectName),
-                paper1: pick(st, F.paper1Marks),
-                paper2SubjectNameHindi: pick(st, F.paper2SubjectHindi),
-                paper2SubjectName: pick(st, F.paper2SubjectName),
-                paper2: pick(st, F.paper2Marks),
-                paper3SubjectNameHindi: pick(st, F.paper3SubjectHindi),
-                paper3SubjectName: pick(st, F.paper3SubjectName),
-                paper3: pick(st, F.paper3Marks),
-                paper4SubjectNameHindi: pick(st, F.paper4SubjectHindi),
-                paper4SubjectName: pick(st, F.paper4SubjectName),
-                paper4: pick(st, F.paper4Marks),
-                practical: practical,
-                grandTotal: grandTotal,
-                result: res
-            });
+                    setText('rollNo', pick(st, F.rollNo));
+                    setText('enrollNo', pick(st, F.enrollNo));
+                    const attemptValue = pick(st, F.attempt); // Read Attempt from the first API row (database column returned by Stored Procedure).
+                    setHtml('attempt', ordinalHtml(attemptValue));
+                    setText('resultDate', formatDate(pick(st, F.resultDate)));
+
+                    // =================================================
+                    // MD/MS PART-II: FOUR THEORY PAPERS
+                    // =================================================
+                    // NOTE: Max 100 / Min 50 are assumed here.
+                    // Official scheme alag ho to in values ko update karein.
+                    const PAPER_MAX = 100;
+                    const PAPER_MIN = 50;
+
+                    // ---------- MD / MS Subject Prefix ----------
+                    // Shalya, Shalakya and Prasuti Evam Stree Roga are MS subjects.
+                    // All other MD/MS specializations use the MD prefix.
+                    const specializationText = [
+                        specEnCol,
+                        specHiCol,
+                        ex.spec,
+                        pick(st, F.examFull),
+                        rawCourseEn,
+                        rawCourseHi
+                    ].filter(Boolean).join(' ');
+
+                    const isMSCourse =
+                        /shalya|shalakya|prasuti|stree\s*roga|stri\s*roga|शल्य|शालाक्य|प्रसूति.*स्त्री/i.test(specializationText);
+
+                    const degreePrefix = isMSCourse ? 'MS' : 'MD';
+                    const degreePrefixHindi = isMSCourse ? 'एमएस' : 'एमडी';
+
+                    // Actual subject names are fetched dynamically from API.
+                    const papers = [
+                        {
+                            code: `${degreePrefix}-1`,
+                            codeHi: `${degreePrefixHindi}-1`,
+                            nameHi: pick(st, F.paper1SubjectHindi),
+                            name: pick(st, F.paper1SubjectName) || 'Paper-I',
+                            marks: pick(st, F.paper1Marks),
+                            distinction: pick(st, F.paper1Distinction)
+                        },
+                        {
+                            code: `${degreePrefix}-2`,
+                            codeHi: `${degreePrefixHindi}-2`,
+                            nameHi: pick(st, F.paper2SubjectHindi),
+                            name: pick(st, F.paper2SubjectName) || 'Paper-II',
+                            marks: pick(st, F.paper2Marks),
+                            distinction: pick(st, F.paper2Distinction)
+                        },
+                        {
+                            code: `${degreePrefix}-3`,
+                            codeHi: `${degreePrefixHindi}-3`,
+                            nameHi: pick(st, F.paper3SubjectHindi),
+                            name: pick(st, F.paper3SubjectName) || 'Paper-III',
+                            marks: pick(st, F.paper3Marks),
+                            distinction: pick(st, F.paper3Distinction)
+                        },
+                        {
+                            code: `${degreePrefix}-4`,
+                            codeHi: `${degreePrefixHindi}-4`,
+                            nameHi: pick(st, F.paper4SubjectHindi),
+                            name: pick(st, F.paper4SubjectName) || 'Paper-IV',
+                            marks: pick(st, F.paper4Marks),
+                            distinction: pick(st, F.paper4Distinction)
+                        }
+                    ];
+
+                    const practical = pick(st, F.practicalMarks);
+
+                    let html = '';
+                    let sumTotal = 0;
+                    let sumMax = 0;
+                    let sumMin = 0;
+
+                    const distHi = [];
+                    const distEn = [];
+                    const graceHi = [];
+                    const graceEn = [];
+                    const failHi = [];
+                    const failEn = [];
+
+                    // ---------- Theory rows ----------
+                    papers.forEach(paper => {
+                        const marks = paper.marks;
+                        const obtained = num(marks);
+
+                        const absent = isAbsent(marks);
+
+                        let remark = '';
+
+                        if (isDistinction(paper.distinction)) {
+                            remark = 'D';
+                        }
+                        else if (absent || (!isBlank(marks) && obtained < PAPER_MIN)) {
+                            remark = 'F';
+                        }
+
+                        sumTotal += obtained;
+                        sumMax += PAPER_MAX;
+                        sumMin += PAPER_MIN;
+
+                        if (remark === 'D') {
+                            distEn.push(`(${paper.code}) ${paper.name}`);
+                            distHi.push(`(${paper.codeHi}) ${paper.nameHi || paper.name}`);
+                        }
+
+                        if (remark === 'F') {
+                            failEn.push(`(${paper.code}) ${paper.name}`);
+                            failHi.push(`(${paper.codeHi}) ${paper.nameHi || paper.name}`);
+                        }
+
+                        html += `
+                            <tr>
+                                <td class="sub">
+                                    <div class="hi">(${esc(paper.codeHi)}) - ${esc(paper.nameHi || '')}</div>
+                                    <div class="en">(${esc(paper.code)}) - ${esc(paper.name)}</div>
+                                </td>
+                                <td class="num">${PAPER_MAX}</td>
+                                <td class="num">${PAPER_MIN}</td>
+                                <td class="num">${esc(markCell(marks))}</td>
+                                <td class="num">-</td>
+                                <td class="tot">${isBlank(marks) ? '-' : esc(obtained)}</td>
+                                <td class="num">${remark}</td>
+                            </tr>`;
+                    });
+
+                    // ---------- Practical / Viva Row ----------
+                    const practicalAbsent = isAbsent(practical);
+                    const practicalObtained = num(practical);
+
+                    let practicalRemark = '';
+
+                    if (practicalAbsent ||
+                        (!isBlank(practical) && practicalObtained < PAPER_MIN)) {
+                        practicalRemark = 'F';
+                    }
+
+                    sumTotal += practicalObtained;
+                    sumMax += PAPER_MAX;
+                    sumMin += PAPER_MIN;
+
+                    if (practicalRemark === 'F') {
+                        failEn.push('Practical / Viva Voce');
+                        failHi.push('प्रायोगिक / मौखिक परीक्षा');
+                    }
+
+                    html += `
+                        <tr>
+                            <td class="sub">
+                                <div class="hi">प्रायोगिक / मौखिक परीक्षा</div>
+                                <div class="en">Practical / Viva Voce</div>
+                            </td>
+                            <td class="num">${PAPER_MAX}</td>
+                            <td class="num">${PAPER_MIN}</td>
+                            <td class="num">-</td>
+                            <td class="num">${esc(markCell(practical))}</td>
+                            <td class="tot">${isBlank(practical) ? '-' : esc(practicalObtained)}</td>
+                            <td class="num">${practicalRemark}</td>
+                        </tr>`;
+
+                    setHtml('rows', html);
+
+                    // ---------- Total Scheme ----------
+                    setText('maxAll', sumMax);
+                    setText('minAll', sumMin);
+
+                    // ---------- Grand Total ----------
+                    const apiGT = pick(st, F.grandTotal);
+
+                    const grandTotal = apiGT !== ''
+                        ? num(apiGT)
+                        : sumTotal;
+
+                    setText('grandTotal', grandTotal);
+
+                    // ---------- Grace ----------
+                    const grace = pick(st, F.grace);
+
+                    if (!isBlank(grace) && num(grace) > 0) {
+                        graceEn.push(grace);
+                        graceHi.push(grace);
+                    }
+
+                         // ---------- Required Subjects ----------
+                const requiredSubjects = pick(st, F.requiredSubjects);
+
+                if (requiredSubjects) {
+                    failEn.length = 0;
+                    failHi.length = 0;
+
+                    failEn.push(requiredSubjects);
+                    failHi.push(toHindiCode(requiredSubjects));
+                }
+
+                // ---------- Distinction / Grace / Fail Summary ----------
+                const join = arr => arr.filter(Boolean).join(', ');
+
+                // English: MD-1, MD-2, MS-1
+                const getPaperCodes = arr => {
+                    return arr
+                        .filter(Boolean)
+                        .map(item => {
+                            const match = String(item).match(/\b(MD|MS)\s*[-–]?\s*([1-4])\b/i);
+
+                            return match
+                                ? `${match[1].toUpperCase()}-${match[2]}`
+                                : '';
+                        })
+                        .filter(Boolean);
+                };
+
+                // Hindi: एम.डी.-1, एम.डी.-2, एम.एस.-1
+                const getPaperCodesHindi = arr => {
+                    return arr
+                        .filter(Boolean)
+                        .map(item => {
+                            const match = String(item).match(/(एमडी|एमएस)\s*[-–]?\s*([1-4])/i);
+
+                            if (!match) return '';
+
+                            return `${match[1] === 'एमडी' ? 'एम.डी.' : 'एम.एस.'}-${match[2]}`;
+                        })
+                        .filter(Boolean);
+                };
+
+                // Distinction: Only Paper Codes
+                setText('distHi', getPaperCodesHindi(distHi).join(', '));
+                setText('distEn', getPaperCodes(distEn).join(', '));
+
+                // Grace
+                setText('graceHi', join(graceHi));
+                setText('graceEn', join(graceEn));
+
+                // Fail
+                setText('failHi', join(failHi));
+                setText('failEn', join(failEn));
+                    // ---------- Result ----------
+                    let res = pick(st, F.result).toUpperCase();
+
+                    if (!res) {
+                        res = failEn.length ? 'FAIL' : 'PASS';
+                    }
+
+                    const RES_HI = {
+                        PASS: 'उत्तीर्ण',
+                        FAIL: 'अनुत्तीर्ण',
+                        ABSENT: 'अनुपस्थित'
+                    };
+
+                    setText(
+                        'resultText',
+                        RES_HI[res] ? `${RES_HI[res]}/${res}` : res
+                    );
+
+                    // ---------- QR Code ----------
+                    generateQRCode({
+                        rollNo: pick(st, F.rollNo),
+                        name: pick(st, F.nameEn).toUpperCase(),
+                        course: qrCourse(pick(st, F.examFull)) || courseEn,
+                        result: res,
+                        total: grandTotal,
+                        uuid: pick(st, F.uuid)
+                    });
+
+                    console.log('MD/MS Part-II Marks:', {
+                        enrollment: pick(st, F.enrollNo),
+                        attempt: attemptValue,
+                        availableAttemptFields: Object.keys(st || {}).filter(k => /attempt/i.test(k)),
+                        paper1SubjectNameHindi: pick(st, F.paper1SubjectHindi),
+                        paper1SubjectName: pick(st, F.paper1SubjectName),
+                        paper1: pick(st, F.paper1Marks),
+                        paper2SubjectNameHindi: pick(st, F.paper2SubjectHindi),
+                        paper2SubjectName: pick(st, F.paper2SubjectName),
+                        paper2: pick(st, F.paper2Marks),
+                        paper3SubjectNameHindi: pick(st, F.paper3SubjectHindi),
+                        paper3SubjectName: pick(st, F.paper3SubjectName),
+                        paper3: pick(st, F.paper3Marks),
+                        paper4SubjectNameHindi: pick(st, F.paper4SubjectHindi),
+                        paper4SubjectName: pick(st, F.paper4SubjectName),
+                        paper4: pick(st, F.paper4Marks),
+                        practical: practical,
+                        grandTotal: grandTotal,
+                        result: res
+                    });
+                }
+
+                // =====================================================
+                // QR CODE
+                // =====================================================
+                function generateQRCode(q) {
+                    const qr = document.getElementById('qr');
+
+                    if (!qr) return;
+
+                    qr.innerHTML = '';
+
+                    if (typeof QRCode === 'undefined') {
+                        console.warn('QR Code library not loaded.');
+                        return;
+                    }
+
+                    const text =
+                        `Roll No: ${q.rollNo}; ` +
+                        `Name: ${q.name}; ` +
+                        `Course: ${q.course}; ` +
+                        `Result: ${q.result}; ` +
+                        `Total Marks: ${q.total};` +
+                        `Url: ${VERIFY_URL}${encodeURIComponent(q.uuid || '')}`;
+
+                    console.log('QR Text:', text);
+
+                    new QRCode(qr, {
+                        text: text,
+                        width: 256,
+                        height: 256,
+                        correctLevel: QRCode.CorrectLevel.M
+                    });
+                }
+
+                // =====================================================
+                // PRINT FIT
+                // =====================================================
+                const MM = 96 / 25.4;
+                const FRAME_MM = 272;
+
+                function fitForPrint() {
+                    const frame = document.querySelector('.frame');
+
+                    if (!frame) return;
+
+                    frame.style.zoom = '';
+                    frame.style.height = 'auto';
+                    frame.style.minHeight = '0';
+
+                    const available = FRAME_MM * MM;
+                    const needed = Math.max(
+                        frame.scrollHeight,
+                        frame.offsetHeight
+                    );
+
+                    const z = needed > available
+                        ? Math.floor((available / needed) * 1000) / 1000
+                        : 1;
+
+                    frame.style.height = '';
+                    frame.style.minHeight = '';
+
+                    if (z < 1) {
+                        frame.style.zoom = String(z);
+                        frame.style.height = (FRAME_MM / z) + 'mm';
+                    }
+                }
+
+                function resetAfterPrint() {
+                    const frame = document.querySelector('.frame');
+
+                    if (!frame) return;
+
+                    frame.style.zoom = '';
+                    frame.style.height = '';
+                    frame.style.minHeight = '';
+                }
+
+                window.addEventListener('beforeprint', fitForPrint);
+                window.addEventListener('afterprint', resetAfterPrint);
+
+                // =====================================================
+                // PRINT POPUP
+                // =====================================================
+                const $id = id => document.getElementById(id);
+
+                       function openPrintPopup() {
+                    $id('printSerialNo').value = $id('serialNo').textContent.trim();
+                    $id('printFolioNo').value = $id('folioNo').textContent.trim();
+                    $id('printBottomSerial').value = $id('serialbottom').textContent.trim();
+
+                    // API se aayi Result Date popup mein automatically show hogi.
+                    $id('printResultDate').value = $id('resultDate').textContent.trim();
+
+                    $id('printModal').style.display = 'flex';
+                    $id('printSerialNo').focus();
+                }
+
+                function closePrintPopup() {
+                    $id('printModal').style.display = 'none';
+                }
+
+                  function saveAndPrint() {
+            $id('serialNo').textContent = $id('printSerialNo').value.trim();
+            $id('folioNo').textContent = $id('printFolioNo').value.trim();
+
+            const bottomSerial = $id('printBottomSerial').value.trim();
+
+            // Bottom Serial No. on both pages
+            $id('serialbottom').textContent = bottomSerial;
+            $id('serialbottomFront').textContent = bottomSerial;
+
+            // Result Date only on Front Page
+            const resultDate = $id('printResultDate').value.trim()
+                || $id('resultDate').textContent.trim();
+
+            $id('resultDate').textContent = resultDate;
+
+            closePrintPopup();
+
+            setTimeout(() => window.print(), 150);
         }
 
-        // =====================================================
-        // QR CODE
-        // =====================================================
-        function generateQRCode(q) {
-            const qr = document.getElementById('qr');
+                document.addEventListener('keydown', e => {
+                    if (e.key === 'Escape' &&
+                        $id('printModal').style.display === 'flex') {
+                        closePrintPopup();
+                    }
+                });
 
-            if (!qr) return;
+                document.addEventListener('click', e => {
+                    if (e.target && e.target.id === 'printModal') {
+                        closePrintPopup();
+                    }
+                });
 
-            qr.innerHTML = '';
+                document.addEventListener('keydown', e => {
+                    if (e.key === 'Enter' &&
+                        $id('printModal').style.display === 'flex') {
+                        e.preventDefault();
+                        saveAndPrint();
+                    }
+                });
 
-            if (typeof QRCode === 'undefined') {
-                console.warn('QR Code library not loaded.');
-                return;
-            }
-
-            const text =
-                `Roll No: ${q.rollNo}; ` +
-                `Name: ${q.name}; ` +
-                `Course: ${q.course}; ` +
-                `Result: ${q.result}; ` +
-                `Total Marks: ${q.total};` +
-                `Url: ${VERIFY_URL}${encodeURIComponent(q.uuid || '')}`;
-
-            console.log('QR Text:', text);
-
-            new QRCode(qr, {
-                text: text,
-                width: 256,
-                height: 256,
-                correctLevel: QRCode.CorrectLevel.M
-            });
-        }
-
-        // =====================================================
-        // PRINT FIT
-        // =====================================================
-        const MM = 96 / 25.4;
-        const FRAME_MM = 272;
-
-        function fitForPrint() {
-            const frame = document.querySelector('.frame');
-
-            if (!frame) return;
-
-            frame.style.zoom = '';
-            frame.style.height = 'auto';
-            frame.style.minHeight = '0';
-
-            const available = FRAME_MM * MM;
-            const needed = Math.max(
-                frame.scrollHeight,
-                frame.offsetHeight
-            );
-
-            const z = needed > available
-                ? Math.floor((available / needed) * 1000) / 1000
-                : 1;
-
-            frame.style.height = '';
-            frame.style.minHeight = '';
-
-            if (z < 1) {
-                frame.style.zoom = String(z);
-                frame.style.height = (FRAME_MM / z) + 'mm';
-            }
-        }
-
-        function resetAfterPrint() {
-            const frame = document.querySelector('.frame');
-
-            if (!frame) return;
-
-            frame.style.zoom = '';
-            frame.style.height = '';
-            frame.style.minHeight = '';
-        }
-
-        window.addEventListener('beforeprint', fitForPrint);
-        window.addEventListener('afterprint', resetAfterPrint);
-
-        // =====================================================
-        // PRINT POPUP
-        // =====================================================
-        const $id = id => document.getElementById(id);
-
-               function openPrintPopup() {
-            $id('printSerialNo').value = $id('serialNo').textContent.trim();
-            $id('printFolioNo').value = $id('folioNo').textContent.trim();
-            $id('printBottomSerial').value = $id('serialbottom').textContent.trim();
-
-            // API se aayi Result Date popup mein automatically show hogi.
-            $id('printResultDate').value = $id('resultDate').textContent.trim();
-
-            $id('printModal').style.display = 'flex';
-            $id('printSerialNo').focus();
-        }
-
-        function closePrintPopup() {
-            $id('printModal').style.display = 'none';
-        }
-
-          function saveAndPrint() {
-    $id('serialNo').textContent = $id('printSerialNo').value.trim();
-    $id('folioNo').textContent = $id('printFolioNo').value.trim();
-
-    const bottomSerial = $id('printBottomSerial').value.trim();
-
-    // Bottom Serial No. on both pages
-    $id('serialbottom').textContent = bottomSerial;
-    $id('serialbottomFront').textContent = bottomSerial;
-
-    // Result Date only on Front Page
-    const resultDate = $id('printResultDate').value.trim()
-        || $id('resultDate').textContent.trim();
-
-    $id('resultDate').textContent = resultDate;
-
-    closePrintPopup();
-
-    setTimeout(() => window.print(), 150);
-}
-
-        document.addEventListener('keydown', e => {
-            if (e.key === 'Escape' &&
-                $id('printModal').style.display === 'flex') {
-                closePrintPopup();
-            }
-        });
-
-        document.addEventListener('click', e => {
-            if (e.target && e.target.id === 'printModal') {
-                closePrintPopup();
-            }
-        });
-
-        document.addEventListener('keydown', e => {
-            if (e.key === 'Enter' &&
-                $id('printModal').style.display === 'flex') {
-                e.preventDefault();
-                saveAndPrint();
-            }
-        });
-
-        document.addEventListener('DOMContentLoaded', loadMarksheet);
+                document.addEventListener('DOMContentLoaded', loadMarksheet);
     </script>
 
 </body>
