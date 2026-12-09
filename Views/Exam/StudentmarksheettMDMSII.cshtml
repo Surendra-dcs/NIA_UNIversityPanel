@@ -141,7 +141,10 @@
         .sheet-wrap {
             padding: 18px 0 40px;
             display: flex;
+            flex-direction: column;
+            align-items: center;
             justify-content: center;
+            gap: 18px;
         }
 
         .page {
@@ -161,7 +164,60 @@
             font-weight: 700;
             letter-spacing: .4px;
             font-family: Arial, Helvetica, sans-serif;
+
         }
+
+        .result-date-bottom {
+    position: absolute;
+    right: 8mm;
+    bottom: 10mm;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+        /* ---------- BACK SIDE ---------- */
+        .back-page {
+            width: 210mm;
+            height: 296mm;
+            min-height: 296mm;
+            background: #fff;
+            padding: 25mm 20mm;
+            box-shadow: 0 10px 34px rgba(0,0,0,.28);
+            position: relative;
+            font-family: var(--serif);
+        }
+
+        .back-signatures {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 75mm;
+            padding: 0 10mm;
+        }
+
+        .back-signature-box {
+            width: 65mm;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+            .back-signature-box .signature-line {
+                border-top: 1px solid #000;
+                margin-top: 25mm;
+                padding-top: 3mm;
+            }
+
+            .back-signature-box .signature-label {
+                font-size: 16px;
+                font-weight: 700;
+            }
+
+            .back-signature-box .signature-note {
+                font-size: 14px;
+                font-weight: 400;
+            }
 
         table.marks tr.grace-row > td {
             background: yellow !important;
@@ -884,8 +940,9 @@
             html, body {
                 background: #fff;
                 width: 210mm;
-                height: 296mm;
-                overflow: hidden;
+                min-height: 296mm;
+                height: auto;
+                overflow: visible;
             }
 
             .toolbar, .print-modal {
@@ -904,9 +961,24 @@
                 min-height: 0;
                 padding: 12mm 12mm;
                 overflow: hidden;
-                page-break-after: avoid;
+                page-break-after: always;
+                break-after: page;
                 page-break-inside: avoid;
                 break-inside: avoid;
+            }
+
+            .back-page {
+                box-shadow: none;
+                width: 210mm;
+                height: 296mm;
+                min-height: 296mm;
+                overflow: hidden;
+                page-break-after: avoid;
+                break-after: avoid;
+            }
+
+            .back-signatures {
+                margin-top: 75mm;
             }
 
             .frame {
@@ -1104,7 +1176,27 @@
 
             </div>
 
+        </div>
+
+        <!-- BACK SIDE PAGE -->
+        <div class="back-page">
+            <div class="back-signatures">
+                <div class="back-signature-box">
+                    <div class="signature-line"></div>
+                    <div class="signature-label">Checked by</div>
+                    <div class="signature-note">(Full Signature)</div>
+                </div>
+                <div class="back-signature-box">
+                    <div class="signature-line"></div>
+                    <div class="signature-label">Verified by</div>
+                    <div class="signature-note">(Full Signature)</div>
+                </div>
+            </div>
+
             <div class="serial-bottom" id="serialbottom"></div>
+
+            <!-- FRONT PAGE BOTTOM SERIAL NO. -->
+            <div class="serial-bottom" id="serialbottomFront"></div>
         </div>
     </div>
 
@@ -1130,6 +1222,11 @@
                 <div class="print-input-group">
                     <label for="printBottomSerial">Bottom Serial No.</label>
                     <input type="text" id="printBottomSerial" class="print-input" placeholder="Enter Bottom Serial No.">
+                </div>
+
+                <div class="print-input-group">
+                    <label for="printResultDate">Result Date</label>
+                    <input type="text" id="printResultDate" class="print-input" placeholder="Enter Result Date (DD-MM-YYYY)">
                 </div>
             </div>
 
@@ -1868,29 +1965,59 @@
                 graceHi.push(grace);
             }
 
-            // ---------- Required Subjects ----------
-            const requiredSubjects = pick(st, F.requiredSubjects);
+                 // ---------- Required Subjects ----------
+        const requiredSubjects = pick(st, F.requiredSubjects);
 
-            if (requiredSubjects) {
-                failEn.length = 0;
-                failHi.length = 0;
+        if (requiredSubjects) {
+            failEn.length = 0;
+            failHi.length = 0;
 
-                failEn.push(requiredSubjects);
-                failHi.push(toHindiCode(requiredSubjects));
-            }
+            failEn.push(requiredSubjects);
+            failHi.push(toHindiCode(requiredSubjects));
+        }
 
-            // ---------- Distinction / Grace / Fail Summary ----------
-            const join = arr => arr.filter(Boolean).join(', ');
+        // ---------- Distinction / Grace / Fail Summary ----------
+        const join = arr => arr.filter(Boolean).join(', ');
 
-            setText('distHi', join(distHi));
-            setText('distEn', join(distEn));
+        // English: MD-1, MD-2, MS-1
+        const getPaperCodes = arr => {
+            return arr
+                .filter(Boolean)
+                .map(item => {
+                    const match = String(item).match(/\b(MD|MS)\s*[-–]?\s*([1-4])\b/i);
 
-            setText('graceHi', join(graceHi));
-            setText('graceEn', join(graceEn));
+                    return match
+                        ? `${match[1].toUpperCase()}-${match[2]}`
+                        : '';
+                })
+                .filter(Boolean);
+        };
 
-            setText('failHi', join(failHi));
-            setText('failEn', join(failEn));
+        // Hindi: एम.डी.-1, एम.डी.-2, एम.एस.-1
+        const getPaperCodesHindi = arr => {
+            return arr
+                .filter(Boolean)
+                .map(item => {
+                    const match = String(item).match(/(एमडी|एमएस)\s*[-–]?\s*([1-4])/i);
 
+                    if (!match) return '';
+
+                    return `${match[1] === 'एमडी' ? 'एम.डी.' : 'एम.एस.'}-${match[2]}`;
+                })
+                .filter(Boolean);
+        };
+
+        // Distinction: Only Paper Codes
+        setText('distHi', getPaperCodesHindi(distHi).join(', '));
+        setText('distEn', getPaperCodes(distEn).join(', '));
+
+        // Grace
+        setText('graceHi', join(graceHi));
+        setText('graceEn', join(graceEn));
+
+        // Fail
+        setText('failHi', join(failHi));
+        setText('failEn', join(failEn));
             // ---------- Result ----------
             let res = pick(st, F.result).toUpperCase();
 
@@ -2026,11 +2153,13 @@
         // =====================================================
         const $id = id => document.getElementById(id);
 
-        function openPrintPopup() {
-            // Har print se pehle Serial No., Folio No. aur Bottom Serial No. fill karne ke liye popup kholein.
+               function openPrintPopup() {
             $id('printSerialNo').value = $id('serialNo').textContent.trim();
             $id('printFolioNo').value = $id('folioNo').textContent.trim();
             $id('printBottomSerial').value = $id('serialbottom').textContent.trim();
+
+            // API se aayi Result Date popup mein automatically show hogi.
+            $id('printResultDate').value = $id('resultDate').textContent.trim();
 
             $id('printModal').style.display = 'flex';
             $id('printSerialNo').focus();
@@ -2040,17 +2169,26 @@
             $id('printModal').style.display = 'none';
         }
 
-        function saveAndPrint() {
-            // Popup mein bhari hui values marksheet par show hongi aur print mein bhi aayengi.
-            $id('serialNo').textContent = $id('printSerialNo').value.trim();
-            $id('folioNo').textContent = $id('printFolioNo').value.trim();
-            $id('serialbottom').textContent = $id('printBottomSerial').value.trim();
+          function saveAndPrint() {
+    $id('serialNo').textContent = $id('printSerialNo').value.trim();
+    $id('folioNo').textContent = $id('printFolioNo').value.trim();
 
-            closePrintPopup();
+    const bottomSerial = $id('printBottomSerial').value.trim();
 
-            // Modal band hone ke baad print dialog open karein.
-            setTimeout(() => window.print(), 150);
-        }
+    // Bottom Serial No. on both pages
+    $id('serialbottom').textContent = bottomSerial;
+    $id('serialbottomFront').textContent = bottomSerial;
+
+    // Result Date only on Front Page
+    const resultDate = $id('printResultDate').value.trim()
+        || $id('resultDate').textContent.trim();
+
+    $id('resultDate').textContent = resultDate;
+
+    closePrintPopup();
+
+    setTimeout(() => window.print(), 150);
+}
 
         document.addEventListener('keydown', e => {
             if (e.key === 'Escape' &&
